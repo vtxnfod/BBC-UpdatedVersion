@@ -64,14 +64,9 @@
       <nav class="nav" aria-label="Asosiy menyu">
         <button type="button" class="icon-btn nav__close" data-menu-close aria-label="Menyuni yopish"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.3l-7.2 8.2L22.4 21h-6.6l-5.2-6.8L4.6 21H1.3l7.7-8.8L.9 3h6.8l4.7 6.2zm-1.2 16.1h1.8L6.5 4.8H4.5z"/></svg></button>
         <ul class="nav__list">
-          <li><a href="category.html" class="nav__link">Iqtisodiyot</a></li>
-          <li><a href="category.html" class="nav__link">Siyosat</a></li>
-          <li><a href="category.html" class="nav__link is-active">Jamiyat</a></li>
-          <li><a href="category.html" class="nav__link">Madaniyat</a></li>
-          <li><a href="category.html" class="nav__link">Sport</a></li>
-          <li><a href="category.html" class="nav__link">Dunyo</a></li>
-          <li><a href="category.html" class="nav__link">Texnologiya</a></li>
-          <li><a href="category.html" class="nav__link">Hodisalar</a></li>
+          {% for i in one_cat%}
+          <li><a href="category.html" class="nav__link">{{ i.name }}</a></li>
+          {% endfor %}
         </ul>
       </nav>
 
