@@ -77,7 +77,7 @@ class New(models.Model):
         return None
 
     def save(self, *args, **kwargs):
-        if self.hashtag:
+        if "#" not in self.hashtag:
             parts = [f"#{word.lstrip('#')}" for word in self.hashtag.split() if word.lstrip('#')]
             self.hashtag = ' '.join(parts) if parts else None
         super().save(*args, **kwargs)
