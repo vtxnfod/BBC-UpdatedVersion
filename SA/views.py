@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from .models import Category, Contact, New
 from django.core.paginator import Paginator
 from django.db.models import Q
@@ -15,6 +15,7 @@ def index(request):
     )    
     siyosat_news = news.filter(category__slug = 'ozbekiston')
     madaniyat_news = news.filter(category__slug = 'sanat')
+    categories = Category.objects.filter(is_showed=True)
 
     ctx={
         'news':news,
@@ -22,38 +23,46 @@ def index(request):
         'siyosat_news':siyosat_news,
         'category':Category.objects.filter(is_showed=True),
         'madaniyat_news':madaniyat_news,
+        'categories':categories,
     }
     return render(request, 'index.html', ctx)
     
 
 def category(request, slug):
-    one_cat = Category.objects.filter(slug=slug).first()
-    news = New.objects.filter(category=one_cat)
-    
-    page = request.GET.get('page', 1)
-    paginator = Paginator(news, per_page=4)
-    result = paginator.get_page(page)
+    one_cat = get_object_or_404(Category, slug=slug)
+    categories = Category.objects.filter(is_showed=True)
+    cat_news = New.objects.filter(category=one_cat).order_by('-id')
+
+    paginator = Paginator(cat_news, per_page=4)
+    page_number = request.GET.get('page', 1)
+    result = paginator.get_page(page_number)
     
     ctx={
        "news":result,
-       'page':int(page),
        'paginator':paginator,
        'one_cat':one_cat,
+       'categories':categories,
+       'cat_news':cat_news,
     }
     return render(request, 'category.html', ctx)
 
 
 def contact(request):
-    ctx={}
+    categories = Category.objects.filter(is_showed=True)
+    ctx={
+        'categories':categories,
+    }
     
     return render(request, 'contact.html', ctx)
 
 def search(request):
+    categories = Category.objects.filter(is_showed=True)
     ctx={}
     
     return render(request, 'search.html', ctx)
 
 def view(request):
+    categories = Category.objects.filter(is_showed=True)
     ctx={}
     
     return render(request, 'view.html', ctx)
