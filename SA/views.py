@@ -14,10 +14,14 @@ def index(request):
         Q(description__icontains = 'beast') 
     )    
     siyosat_news = news.filter(category__slug = 'ozbekiston')
+    madaniyat_news = news.filter(category__slug = 'sanat')
+
     ctx={
         'news':news,
         'actual':actual,
-        'siyosat_news':siyosat_news
+        'siyosat_news':siyosat_news,
+        'category':Category.objects.filter(is_showed=True),
+        'madaniyat_news':madaniyat_news,
     }
     return render(request, 'index.html', ctx)
     

@@ -65,7 +65,9 @@
         <button type="button" class="icon-btn nav__close" data-menu-close aria-label="Menyuni yopish"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.3l-7.2 8.2L22.4 21h-6.6l-5.2-6.8L4.6 21H1.3l7.7-8.8L.9 3h6.8l4.7 6.2zm-1.2 16.1h1.8L6.5 4.8H4.5z"/></svg></button>
         <ul class="nav__list">
           {% for i in category %}
-            <li><a href="{% url 'i.one_cat' %}" class="nav__link">{{ i.one_cat.cat_name }}</a></li>
+            {% if i.slug %}
+              <li><a href="{% url 'category' slug=i.slug %}" class="nav__link">{{ i.cat_name }}</a></li>
+            {% endif %}
           {% endfor %}
         </ul>
       </nav>
@@ -102,13 +104,11 @@
     <div class="container ticker__inner">
       <span class="ticker__label">Tezkor</span>
       <div class="ticker__viewport">
-        
-          <ul class="ticker__list">
-            {% for i in actual %}
-              <li><a href="#"><time>{{ i.created_at|date:"H:i" }}</time>{{ i.title }}</a></li>
-            {% endfor %}
-          </ul>
-        
+        <ul class="ticker__list">
+          {% for i in actual %}
+            <li><a href="#"><time>{{ i.created_at|date:"H:i" }}</time>{{ i.title }}</a></li>
+          {% endfor %}
+        </ul>
       </div>
     </div>
   </div>
@@ -118,25 +118,23 @@
     <div class="container">
       <section class="hero" aria-label="Asosiy yangiliklar">
 
-        {%if news.0 %}
+        {% if news.0 %}
           <article class="card card--overlay card--xl">
-            
-              <div class="card__media">
-                {% if news.0.image %}<img src="{{ news.0.image.url }}" alt="{{ news.0.title }}">{% endif %}
-              </div>
-            
+            <div class="card__media">
+              {% if news.0.image %}<img src="{{ news.0.image.url }}" alt="{{ news.0.title }}">{% endif %}
+            </div>
             <div class="card__body">
-              <span class="tag tag--solid tag--culture">{{news.0.category.cat_name}}</span>
-              <h2 class="card__title"><a href="view.html">{{news.0.news.title}}</a></h2>
-              <p class="card__excerpt">{{news.0.short_description}}</p>
+              <span class="tag tag--solid tag--culture">{{ news.0.category.cat_name }}</span>
+              <h2 class="card__title"><a href="view.html">{{ news.0.title }}</a></h2>
+              <p class="card__excerpt">{{ news.0.short_description }}</p>
               <div class="meta">
-                <time class="meta__date">{{news.0.created_at|date:"d.m.Y"}}</time>
-                <span class="meta__views">{{news.0.views}}</span>
-                <span class="meta__comments">48</span>
+                <time class="meta__date">{{ news.0.created_at|date:"d.m.Y" }}</time>
+                <span class="meta__views">{{ news.0.views }}</span>
+                <span class="meta__comments">{{ news.0.new.count }}</span>
               </div>
             </div>
           </article>
-        {%endif%}
+        {% endif %}
 
         {% for i in news|slice:"1:3" %}
           <article class="card card--overlay">
@@ -154,50 +152,50 @@
           </article>
         {% endfor %}
 
-        
         <aside class="feed-box">
           <div class="feed-box__head">
             So'nggi yangiliklar
             <span class="live">Jonli</span>
           </div>
           <ul class="feed">
-            {%for i in news%}
+            {% for i in news %}
               <li class="feed__item">
-                <time style="">{{i.created_at | date:"d.m.y"}}</time>
+                <time>{{ i.created_at|date:"d.m.y" }}</time>
                 <div>
-                  <a href="view.html">{{i.title}}</a>
-                  <div><span class="tag tag--economy">{{i.category.cat_name}}</span></div>
+                  <a href="view.html">{{ i.title }}</a>
+                  <div><span class="tag tag--economy">{{ i.category.cat_name }}</span></div>
                 </div>
               </li>
-            {%endfor%}
-            
+            {% endfor %}
           </ul>
-          <a href="{% url 'category' %}" class="feed-box__more">Barcha yangiliklar</a>
+          <a href="{% if category.0.slug %}{% url 'category' slug=category.0.slug %}{% else %}#{% endif %}" class="feed-box__more">Barcha yangiliklar</a>
         </aside>
       </section>
+
       <section class="section">
         <div class="section-head">
           <h2 class="section-title">Ommabop</h2>
-          <a href="{% url 'category' %}" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="{% if category.0.slug %}{% url 'category' slug=category.0.slug %}{% else %}#{% endif %}" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <div class="grid grid--4 grid--scroll">
-          {%for i in news%}
+          {% for i in news|slice:":4" %}
             <article class="card">
               <div class="card__media">
                 {% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.title }}">{% endif %}
-                <span class="tag tag--solid tag--tech">{{i.category.cat_name}}</span>
+                <span class="tag tag--solid tag--tech">{{ i.category.cat_name }}</span>
               </div>
               <div class="card__body">
-                <h3 class="card__title"><a href="view.html">{{i.title}}</a></h3>
+                <h3 class="card__title"><a href="view.html">{{ i.title }}</a></h3>
                 <div class="meta">
-                  <time class="meta__date">{{i.created_at | date:"d.m.Y"}}</time>
-                  <span class="meta__views">{{i.views}}</span>
+                  <time class="meta__date">{{ i.created_at|date:"d.m.Y" }}</time>
+                  <span class="meta__views">{{ i.views }}</span>
                 </div>
               </div>
             </article>
-          {%endfor%}
+          {% endfor %}
         </div>
       </section>
+
       <!-- Reklama: NeoCoder (telefonda kvadrat banner ko'rsatiladi) -->
       <a href="https://neocoder.netlify.app" class="ad ad--wide" target="_blank" rel="noopener sponsored">
         <picture>
@@ -205,99 +203,101 @@
           <img src="{% static 'img/ads/neocoder-wide.svg' %}" alt="NeoCoder — barmoqlaringizni tezlashtiring" loading="lazy">
         </picture>
       </a>
+
       <div class="layout">
         <div>
           <section class="section">
             <div class="section-head">
               <h2 class="section-title" style="--tag: var(--c-incident)">Hodisalar</h2>
-              <a href="{% url 'category' %}" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a href="{% if category.0.slug %}{% url 'category' slug=category.0.slug %}{% else %}#{% endif %}" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
             <div class="split">
-              <article class="card card--lg">
-                <div class="card__media">
-                  {% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.title }}">{% endif %}  
-                  <span class="tag tag--solid tag--incident">Hodisalar</span>
-                </div>
-
-                {%if news.0%}
+              {% if news.0 %}
+                <article class="card card--lg">
+                  <div class="card__media">
+                    {% if news.0.image %}<img src="{{ news.0.image.url }}" alt="{{ news.0.title }}">{% endif %}
+                    <span class="tag tag--solid tag--incident">Hodisalar</span>
+                  </div>
                   <div class="card__body">
-                    <h3 class="card__title"><a href="view.html">{{news.0.title}}</a></h3>
-                    <p class="card__excerpt">{{news.0.short_description}}</p>
+                    <h3 class="card__title"><a href="view.html">{{ news.0.title }}</a></h3>
+                    <p class="card__excerpt">{{ news.0.short_description }}</p>
                     <div class="meta">
-                      <time class="meta__date">{{news.0.created_at | date:"d.m.Y"}}</time>
-                      <span class="meta__views">{{news.0.views}}</span>
-                      <span class="meta__comments">{{news.0.comments}}</span>
+                      <time class="meta__date">{{ news.0.created_at|date:"d.m.Y" }}</time>
+                      <span class="meta__views">{{ news.0.views }}</span>
+                      <span class="meta__comments">{{ news.0.new.count }}</span>
                     </div>
                   </div>
-                {%endif%}  
-                
-              </article>
+                </article>
+              {% endif %}
+
               <div class="stack">
-                {%for i in news%}
+                {% for i in news|slice:"1:4" %}
                   <article class="card card--row">
                     <div class="card__media">
-                      {% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.title }}">{% endif %}  
+                      {% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.title }}">{% endif %}
                     </div>
                     <div class="card__body">
-                      <span class="tag tag--incident">{{i.category.cat_name}}</span>
-                      <h3 class="card__title"><a href="view.html">{{i.title}}</a></h3>
+                      <span class="tag tag--incident">{{ i.category.cat_name }}</span>
+                      <h3 class="card__title"><a href="view.html">{{ i.title }}</a></h3>
                       <div class="meta">
-                        <time class="meta__date">{{i.created_at | date:"d.m.Y"}}</time>
+                        <time class="meta__date">{{ i.created_at|date:"d.m.Y" }}</time>
                       </div>
                     </div>
                   </article>
-                {%endfor%}
+                {% endfor %}
               </div>
             </div>
           </section>
+
           <section class="section">
             <div class="section-head">
               <h2 class="section-title" style="--tag: var(--c-politics)">Siyosat</h2>
-              <a href="{% url 'category' %}" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a href="{% if siyosat_news.0.category.slug %}{% url 'category' slug=siyosat_news.0.category.slug %}{% else %}#{% endif %}" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
             <div class="grid grid--2">
-              {%for i in siyosat_news|slice:':2'%}
-              <article class="card">
-                <div class="card__media">
-                  {% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.title }}">{% endif %}  
-                  <span class="tag tag--solid tag--politics">{{i.category.cat_name}}</span>
-                </div>
-                <div class="card__body">
-                  <h3 class="card__title"><a href="view.html">{{i.title}}</a></h3>
-                  <p class="card__excerpt">{{i.short_description}}</p>
-                  <div class="meta">
-                    <time class="meta__date">{{i.created_at | date:"d.m.Y"}}</time>
-                    <span class="meta__views">{{i.views}}</span>
-                    <span class="meta__comments">{{i.comments}}</span>
+              {% for i in siyosat_news|slice:":2" %}
+                <article class="card">
+                  <div class="card__media">
+                    {% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.title }}">{% endif %}
+                    <span class="tag tag--solid tag--politics">{{ i.category.cat_name }}</span>
                   </div>
-                </div>
-              </article>
-              {%endfor%}
+                  <div class="card__body">
+                    <h3 class="card__title"><a href="view.html">{{ i.title }}</a></h3>
+                    <p class="card__excerpt">{{ i.short_description }}</p>
+                    <div class="meta">
+                      <time class="meta__date">{{ i.created_at|date:"d.m.Y" }}</time>
+                      <span class="meta__views">{{ i.views }}</span>
+                      <span class="meta__comments">{{ i.new.count }}</span>
+                    </div>
+                  </div>
+                </article>
+              {% endfor %}
             </div>
             <div class="grid grid--2" style="margin-top: 24px">
-              {%for i in news|slice:':4'%}
-              <article class="card card--row">
-                <div class="card__media">
-                  {% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.title }}">{% endif %}  
-                </div>
-                <div class="card__body">
-                  <span class="tag tag--world">{{i.category.cat_name}}</span>
-                  <h3 class="card__title"><a href="view.html">{{i.title}}</a></h3>
-                  <div class="meta">
-                    <time class="meta__date">{{i.created_at|date:"d.m.Y"}}</time>
+              {% for i in news|slice:":4" %}
+                <article class="card card--row">
+                  <div class="card__media">
+                    {% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.title }}">{% endif %}
                   </div>
-                </div>
-              </article>
-              {%endfor%}
+                  <div class="card__body">
+                    <span class="tag tag--world">{{ i.category.cat_name }}</span>
+                    <h3 class="card__title"><a href="view.html">{{ i.title }}</a></h3>
+                    <div class="meta">
+                      <time class="meta__date">{{ i.created_at|date:"d.m.Y" }}</time>
+                    </div>
+                  </div>
+                </article>
+              {% endfor %}
             </div>
           </section>
         </div>
+
         <div class="sidebar">
           <section class="widget">
-            <h3 class="widget__title">Kolumnistlar <a href="{% url 'category' %}" class="section-link">Barchasi</a></h3>
+            <h3 class="widget__title">Kolumnistlar <a href="{% if category.0.slug %}{% url 'category' slug=category.0.slug %}{% else %}#{% endif %}" class="section-link">Barchasi</a></h3>
             <ul class="authors">
               <li>
-                <a href="{% url 'category' %}" class="author">
+                <a href="#" class="author">
                   <img src="{% static 'img/avatars/avatar-1.svg' %}" alt="Jasur Karimov" loading="lazy">
                   <span>
                     <span class="author__name">Jasur Karimov</span>
@@ -307,7 +307,7 @@
                 </a>
               </li>
               <li>
-                <a href="{% url 'category' %}" class="author">
+                <a href="#" class="author">
                   <img src="{% static 'img/avatars/avatar-4.svg' %}" alt="Malika Rahimova" loading="lazy">
                   <span>
                     <span class="author__name">Malika Rahimova</span>
@@ -317,7 +317,7 @@
                 </a>
               </li>
               <li>
-                <a href="{% url 'category' %}" class="author">
+                <a href="#" class="author">
                   <img src="{% static 'img/avatars/avatar-3.svg' %}" alt="Bobur Toshpo'latov" loading="lazy">
                   <span>
                     <span class="author__name">Bobur Toshpo'latov</span>
@@ -327,7 +327,7 @@
                 </a>
               </li>
               <li>
-                <a href="{% url 'category' %}" class="author">
+                <a href="#" class="author">
                   <img src="{% static 'img/avatars/avatar-6.svg' %}" alt="Dilnoza Yusupova" loading="lazy">
                   <span>
                     <span class="author__name">Dilnoza Yusupova</span>
@@ -337,7 +337,7 @@
                 </a>
               </li>
               <li>
-                <a href="{% url 'category' %}" class="author">
+                <a href="#" class="author">
                   <img src="{% static 'img/avatars/avatar-7.svg' %}" alt="Akmal Ergashev" loading="lazy">
                   <span>
                     <span class="author__name">Akmal Ergashev</span>
@@ -370,42 +370,42 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title" style="--tag: var(--c-culture)">Madaniyat</h2>
-          <a href="{% url 'category' %}" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="{% if category.0.slug %}{% url 'category' slug=category.0.slug %}{% else %}#{% endif %}" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
         <div class="mosaic">
-          <article class="card card--overlay card--xl">
-            <div class="card__media">
-              <img src="{% static 'img/news/culture-theatre.svg' %}" alt="">
-            </div>
-            <div class="card__body">
-              <span class="tag tag--solid tag--culture">Madaniyat</span>
-              <h3 class="card__title"><a href="view.html">Milliy teatrda yangi mavsum premyerasi: «Kecha va kunduz» sahnada</a></h3>
-              <p class="card__excerpt">Spektakl rejissyori klassik asarni zamonaviy sahna tili va jonli musiqa bilan qayta talqin qildi.</p>
-              <div class="meta">
-                <time class="meta__date">31.10.2026</time>
-                <span class="meta__views">12 480</span>
-                <span class="meta__comments">21</span>
+          {%if madaniyat_news%}
+            <article class="card card--overlay card--xl">
+              <div class="card__media">
+                {% if madaniyat_news.0.image %}<img src="{{ madaniyat_news.0.image.url }}" alt="{{ madaniyat_news.0.title }}">{% endif %}
               </div>
-            </div>
-          </article>
-          <article class="card card--overlay">
-            <div class="card__media">
-              <img src="{% static 'img/news/culture-ikat.svg' %}" alt="">
-            </div>
-            <div class="card__body">
-              <span class="tag tag--solid tag--culture">Madaniyat</span>
-              <h3 class="card__title"><a href="view.html">Marg'ilon ustalari ikat matolarini xalqaro ko'rgazmada namoyish etdi</a></h3>
-              <div class="meta">
-                <time class="meta__date">30.10.2026</time>
-                <span class="meta__views">8 905</span>
+              <div class="card__body">
+                <span class="tag tag--solid tag--culture">{{madaniyat_news.0.category.cat_name}}</span>
+                <h3 class="card__title"><a href="view.html">{{madaniyat_news.0.title}}</a></h3>
+                <p class="card__excerpt">{{madaniyat_news.0.short_description}}</p>
+                <div class="meta">
+                  <time class="meta__date">{{madaniyat_news.0.created_at | date:"d.m.Y"}}</time>
+                  <span class="meta__views">{{madaniyat_news.0.views}}</span>
+                  <span class="meta__comments">{{madaniyat_news.0.comments}}</span>
+                </div>
               </div>
-            </div>
-          </article>
-          <article class="card card--overlay">
-            <div class="card__media">
-              <img src="{% static 'img/news/music.svg' %}" alt="">
-            </div>
-          </article>
+            </article>
+          {%endif%}
+
+          {%for i in madaniyat_news|slice:"1:4"%}
+            <article class="card card--overlay">
+              <div class="card__media">
+                {% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.title }}">{% endif %}
+              </div>
+              <div class="card__body">
+                <span class="tag tag--solid tag--culture">{{i.category.cat_name}}</span>
+                <h3 class="card__title"><a href="view.html">{{i.title}}</a></h3>
+                <div class="meta">
+                  <time class="meta__date">{{i.created_at | date:"d.m.Y"}}</time>
+                  <span class="meta__views">{{i.views}}</span>
+                </div>
+              </div>
+            </article>
+          {%endfor%}
         </div>
       </div>
     </section>
@@ -429,14 +429,11 @@
         <div>
           <h4 class="footer__title">Bo'limlar</h4>
           <ul class="footer__links">
-            <li><a href="{% url 'category' %}">Iqtisodiyot</a></li>
-            <li><a href="{% url 'category' %}">Siyosat</a></li>
-            <li><a href="{% url 'category' %}">Jamiyat</a></li>
-            <li><a href="{% url 'category' %}">Madaniyat</a></li>
-            <li><a href="{% url 'category' %}">Sport</a></li>
-            <li><a href="{% url 'category' %}">Dunyo</a></li>
-            <li><a href="{% url 'category' %}">Texnologiya</a></li>
-            <li><a href="{% url 'category' %}">Hodisalar</a></li>
+            {% for i in category %}
+              {% if i.slug %}
+                <li><a href="{% url 'category' slug=i.slug %}">{{ i.cat_name }}</a></li>
+              {% endif %}
+            {% endfor %}
           </ul>
         </div>
         <div>
