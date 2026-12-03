@@ -238,54 +238,20 @@
                 
               </article>
               <div class="stack">
-                <article class="card card--row">
-                  <div class="card__media">
-                    <img src="{% static 'img/news/road.svg' %}" alt="" loading="lazy">
-                  </div>
-                  <div class="card__body">
-                    <span class="tag tag--incident">Hodisalar</span>
-                    <h3 class="card__title"><a href="view.html">Tungi reydlarda 300 dan ortiq yo'l harakati qoidabuzarligi aniqlandi</a></h3>
-                    <div class="meta">
-                      <time class="meta__date">30.10.2026</time>
+                {%for i in news%}
+                  <article class="card card--row">
+                    <div class="card__media">
+                      {% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.title }}">{% endif %}  
                     </div>
-                  </div>
-                </article>
-                <article class="card card--row">
-                  <div class="card__media">
-                    <img src="{% static 'img/news/city.svg' %}" alt="" loading="lazy">
-                  </div>
-                  <div class="card__body">
-                    <span class="tag tag--society">Jamiyat</span>
-                    <h3 class="card__title"><a href="view.html">Poytaxtda 40 ta yangi bolalar maydonchasi va sport hududi barpo etildi</a></h3>
-                    <div class="meta">
-                      <time class="meta__date">30.10.2026</time>
+                    <div class="card__body">
+                      <span class="tag tag--incident">{{i.category.cat_name}}</span>
+                      <h3 class="card__title"><a href="view.html">{{i.title}}</a></h3>
+                      <div class="meta">
+                        <time class="meta__date">{{i.created_at | date:"d.m.Y"}}</time>
+                      </div>
                     </div>
-                  </div>
-                </article>
-                <article class="card card--row">
-                  <div class="card__media">
-                    <img src="{% static 'img/news/bazaar.svg' %}" alt="" loading="lazy">
-                  </div>
-                  <div class="card__body">
-                    <span class="tag tag--economy">Iqtisodiyot</span>
-                    <h3 class="card__title"><a href="view.html">Chorsu bozori rekonstruksiyadan so'ng yangi qiyofada ochildi</a></h3>
-                    <div class="meta">
-                      <time class="meta__date">29.10.2026</time>
-                    </div>
-                  </div>
-                </article>
-                <article class="card card--row">
-                  <div class="card__media">
-                    <img src="{% static 'img/news/health.svg' %}" alt="" loading="lazy">
-                  </div>
-                  <div class="card__body">
-                    <span class="tag tag--society">Jamiyat</span>
-                    <h3 class="card__title"><a href="view.html">Viloyatlarda 20 ta yangi oilaviy poliklinika foydalanishga topshirildi</a></h3>
-                    <div class="meta">
-                      <time class="meta__date">29.10.2026</time>
-                    </div>
-                  </div>
-                </article>
+                  </article>
+                {%endfor%}
               </div>
             </div>
           </section>
@@ -295,86 +261,39 @@
               <a href="{% url 'category' %}" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             </div>
             <div class="grid grid--2">
+              {%for i in siyosat_news|slice:':2'%}
               <article class="card">
                 <div class="card__media">
-                  <img src="{% static 'img/news/politics.svg' %}" alt="" loading="lazy">
-                  <span class="tag tag--solid tag--politics">Siyosat</span>
+                  {% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.title }}">{% endif %}  
+                  <span class="tag tag--solid tag--politics">{{i.category.cat_name}}</span>
                 </div>
                 <div class="card__body">
-                  <h3 class="card__title"><a href="view.html">Parlamentda raqamli xizmatlar to'g'risidagi qonun loyihasi muhokama qilindi</a></h3>
-                  <p class="card__excerpt">Loyiha davlat xizmatlarini to'liq onlayn ko'rsatish, shaxsiy ma'lumotlarni himoya qilish va elektron imzodan foydalanish tartibini belgilaydi.</p>
+                  <h3 class="card__title"><a href="view.html">{{i.title}}</a></h3>
+                  <p class="card__excerpt">{{i.short_description}}</p>
                   <div class="meta">
-                    <time class="meta__date">31.10.2026</time>
-                    <span class="meta__views">12 480</span>
-                    <span class="meta__comments">32</span>
+                    <time class="meta__date">{{i.created_at | date:"d.m.Y"}}</time>
+                    <span class="meta__views">{{i.views}}</span>
+                    <span class="meta__comments">{{i.comments}}</span>
                   </div>
                 </div>
               </article>
-              <article class="card">
-                <div class="card__media">
-                  <img src="{% static 'img/news/vote.svg' %}" alt="" loading="lazy">
-                  <span class="tag tag--solid tag--politics">Siyosat</span>
-                </div>
-                <div class="card__body">
-                  <h3 class="card__title"><a href="view.html">Mahalliy kengashlarga saylovlar jadvali e'lon qilindi</a></h3>
-                  <p class="card__excerpt">Markaziy saylov komissiyasi nomzodlarni ro'yxatga olish va saylovoldi tashviqoti muddatlarini tasdiqladi.</p>
-                  <div class="meta">
-                    <time class="meta__date">30.10.2026</time>
-                    <span class="meta__views">8 905</span>
-                    <span class="meta__comments">9</span>
-                  </div>
-                </div>
-              </article>
+              {%endfor%}
             </div>
             <div class="grid grid--2" style="margin-top: 24px">
+              {%for i in news|slice:':4'%}
               <article class="card card--row">
                 <div class="card__media">
-                  <img src="{% static 'img/news/world.svg' %}" alt="" loading="lazy">
+                  {% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.title }}">{% endif %}  
                 </div>
                 <div class="card__body">
-                  <span class="tag tag--world">Dunyo</span>
-                  <h3 class="card__title"><a href="view.html">Iqlim sammiti: davlatlar yangi kelishuv loyihasini muhokama qilmoqda</a></h3>
+                  <span class="tag tag--world">{{i.category.cat_name}}</span>
+                  <h3 class="card__title"><a href="view.html">{{i.title}}</a></h3>
                   <div class="meta">
-                    <time class="meta__date">30.10.2026</time>
+                    <time class="meta__date">{{i.created_at|date:"d.m.Y"}}</time>
                   </div>
                 </div>
               </article>
-              <article class="card card--row">
-                <div class="card__media">
-                  <img src="{% static 'img/news/education.svg' %}" alt="" loading="lazy">
-                </div>
-                <div class="card__body">
-                  <span class="tag tag--society">Jamiyat</span>
-                  <h3 class="card__title"><a href="view.html">Oliy ta'limga qabul: hujjat topshirish to'liq onlayn tarzda o'tkaziladi</a></h3>
-                  <div class="meta">
-                    <time class="meta__date">29.10.2026</time>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--row">
-                <div class="card__media">
-                  <img src="{% static 'img/news/port.svg' %}" alt="" loading="lazy">
-                </div>
-                <div class="card__body">
-                  <span class="tag tag--world">Dunyo</span>
-                  <h3 class="card__title"><a href="view.html">Markaziy Osiyo davlatlari transport yo'lagini kengaytirishga kelishdi</a></h3>
-                  <div class="meta">
-                    <time class="meta__date">29.10.2026</time>
-                  </div>
-                </div>
-              </article>
-              <article class="card card--row">
-                <div class="card__media">
-                  <img src="{% static 'img/news/economy.svg' %}" alt="" loading="lazy">
-                </div>
-                <div class="card__body">
-                  <span class="tag tag--economy">Iqtisodiyot</span>
-                  <h3 class="card__title"><a href="view.html">Kichik biznes uchun yangi imtiyozli kredit dasturi ishga tushirildi</a></h3>
-                  <div class="meta">
-                    <time class="meta__date">28.10.2026</time>
-                  </div>
-                </div>
-              </article>
+              {%endfor%}
             </div>
           </section>
         </div>

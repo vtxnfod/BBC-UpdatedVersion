@@ -13,9 +13,11 @@ def index(request):
         Q(short_description__icontains = 'beast') |
         Q(description__icontains = 'beast') 
     )    
+    siyosat_news = news.filter(category__slug = 'ozbekiston')
     ctx={
         'news':news,
-        'actual':actual
+        'actual':actual,
+        'siyosat_news':siyosat_news
     }
     return render(request, 'index.html', ctx)
     
