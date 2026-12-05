@@ -11,7 +11,7 @@ class CategoryAdmin(admin.ModelAdmin):
     
     @admin.display(empty_value=0)
     def new_count(self, obj):
-        cnt = Category.objects.all().count()
+        cnt = New.objects.all().count()
         html = "<a href='/admin/app1/new/?category__id__exact={}'>{}</a>"
         return format_html(html, obj.id, cnt)
         
