@@ -3,6 +3,15 @@ from django.utils import timezone
 from django.utils.text import slugify
 
 
+def THEME_CONTACT_CHOICES():
+    return [
+        ('send_new','Yangilik yuborish'),
+        ('ad', 'Reklama joylashtirish'),
+        ('partner', 'Hamkorlik taklifi'),
+        ('other', 'Boshqa'),
+    ]
+
+
 class Category(models.Model):
     cat_name = models.CharField(max_length=40, verbose_name='Category name')
     slug = models.CharField(max_length=40, editable=False, null=True, blank=True, verbose_name='Slug')
@@ -117,6 +126,7 @@ class NewImage(models.Model):
 class Contact(models.Model):
     user = models.CharField(max_length=40)
     phone = models.CharField(max_length=55, verbose_name='Phone numb')
+    theme = models.CharField(choices=THEME_CONTACT_CHOICES(), max_length=55, default="send_new")
     message = models.TextField()
     is_contacted = models.BooleanField(default=False)
     is_trash = models.BooleanField(default=False)

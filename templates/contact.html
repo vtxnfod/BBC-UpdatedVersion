@@ -113,16 +113,9 @@
       <span class="ticker__label">Tezkor</span>
       <div class="ticker__viewport">
         <ul class="ticker__list">
-          <li><a href="view.html"><time>18:42</time>Kichik biznes uchun yangi imtiyozli kredit dasturi ishga tushirildi</a></li>
-          <li><a href="view.html"><time>18:15</time>Terma jamoa saralash bosqichida muhim g'alabaga erishdi</a></li>
-          <li><a href="view.html"><time>17:50</time>Sun'iy intellekt bo'yicha milliy tadqiqot laboratoriyasi ochildi</a></li>
-          <li><a href="view.html"><time>17:22</time>Viloyatlarda 20 ta yangi oilaviy poliklinika foydalanishga topshirildi</a></li>
-          <li><a href="view.html"><time>16:58</time>Iqlim sammiti: davlatlar yangi kelishuv loyihasini muhokama qilmoqda</a></li>
-          <li aria-hidden="true"><a href="view.html"><time>18:42</time>Kichik biznes uchun yangi imtiyozli kredit dasturi ishga tushirildi</a></li>
-          <li aria-hidden="true"><a href="view.html"><time>18:15</time>Terma jamoa saralash bosqichida muhim g'alabaga erishdi</a></li>
-          <li aria-hidden="true"><a href="view.html"><time>17:50</time>Sun'iy intellekt bo'yicha milliy tadqiqot laboratoriyasi ochildi</a></li>
-          <li aria-hidden="true"><a href="view.html"><time>17:22</time>Viloyatlarda 20 ta yangi oilaviy poliklinika foydalanishga topshirildi</a></li>
-          <li aria-hidden="true"><a href="view.html"><time>16:58</time>Iqlim sammiti: davlatlar yangi kelishuv loyihasini muhokama qilmoqda</a></li>
+          {% for i in actual %}
+            <li><a href="#"><time>{{ i.created_at|date:"H:i" }}</time>{{ i.title }}</a></li>
+          {% endfor %}
         </ul>
       </div>
     </div>
@@ -175,31 +168,42 @@
 
         <section class="form-card">
           <h2>Fikr-mulohaza</h2>
-          <p>Yangilik, taklif yoki shikoyatingiz bormi? Yozing — 24 soat ichida javob beramiz.</p>
-          <form action="#" method="post" class="form">
+
+          {% if javob %}
+            <div class="alert alert-success" style='color: green; font-size: 24px; font-strech: expanded;'>{{ javob }}</div>
+          {% elif error %}
+            <div class="alert alert-danger" style='color: red; font-size: 24px; font-strech: expanded;'>{{ error }}</div>
+          {% else %}
+            <p>Yangilik, taklif yoki shikoyatingiz bormi? Yozing — 24 soat ichida javob beramiz.</p>
+          {% endif %}
+
+          <form method="post" class="form">
             {% csrf_token %}
             <div class="form__row">
               <label>Ismingiz
-                <input type="text" name="name" class="input" placeholder="Ism Familiya" required>
+                <input type="text" name="user" class="input" placeholder="Ism Familiya" required>
               </label>
-              <label>Email
-                <input type="email" name="email" class="input" placeholder="siz@example.com" required>
+              <label>Telefon
+                <input type="tel" name="phone" class="input" placeholder="+998 (**) *** ** **" required>
               </label>
             </div>
             <label>Mavzu
-              <select name="subject" class="input">
-                <option>Yangilik yuborish</option>
-                <option>Reklama joylashtirish</option>
-                <option>Hamkorlik taklifi</option>
-                <option>Boshqa</option>
+              <select name="theme" class="input">
+                <option value="send_new">Yangilik yuborish</option>
+                <option value="ad">Reklama joylashtirish</option>
+                <option value="partner">Hamkorlik taklifi</option>
+                <option value="other">Boshqa</option>
               </select>
             </label>
             <label>Xabar
               <textarea name="message" class="input" rows="7" placeholder="Xabaringizni yozing..." required></textarea>
             </label>
-            <button type="submit" class="btn btn--block"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg> Yuborish</button>
+            <button type="submit" class="btn btn--block">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg> Yuborish
+            </button>
           </form>
         </section>
+
       </div>
     </div>
   </main>
@@ -222,7 +226,7 @@
         <div>
           <h4 class="footer__title">Bo'limlar</h4>
           <ul class="nav__list">
-            {% for i in category %}
+            {% for i in categories %}
                 {% if i.slug %}
                   <li><a href="{% url 'category' slug=i.slug %}" class="nav__link">{{ i.cat_name }}</a></li>
                 {% endif %}

@@ -11,6 +11,14 @@ def contact_message(data):
     requests.get(url)
 
 
+def markaziy_bank(list):
+    url = 'https://cbu.uz/ru/arkhiv-kursov-valyut/json/'
+    response = requests.request.get(url).json()
+    result = [x for x in response if x['Ccy'].lower in list]
+    
+    print("\nMarkaziy bankga borib keldi\n")
+    return result
+        
 
 
 
