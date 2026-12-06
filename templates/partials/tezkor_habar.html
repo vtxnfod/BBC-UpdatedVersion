@@ -1,0 +1,12 @@
+<div class="ticker">
+    <div class="container ticker__inner">
+      <span class="ticker__label">Tezkor</span>
+      <div class="ticker__viewport">
+        <ul class="ticker__list">
+          {% for i in actual %}
+            <li><a href="#"><time>{{ i.created_at|date:"H:i" }}</time>{{ i.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
