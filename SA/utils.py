@@ -1,7 +1,30 @@
 import requests
-import re 
 from django.conf import settings
-from core.settings import TG_TOKEN 
+
+def check_password_is_valid(password: str):
+    error_list = []
+    if password.isalpha():
+        error_list.append('Parollar hammasi faqat harf bo\'lmasin')
+    
+    if password.isdigit():
+        error_list.append('Parollar hammasi faqat son bo\'lmasin')
+        
+    if password.islower():
+        error_list.append('Parollar hammasi faqat kichik harf bo\'lmasin')
+        
+    if password.isupper():
+        error_list.append('Parollar hammasi katta harf bo\'lmasin')
+            
+    if password.isalnum():
+        error_list.append('Parolda symbol qatnashsin')
+    
+    if 8 > len(password) > 15:
+        error_list.append('Parol uzunligi juda qisqa yoki uzun')
+    
+    if error_list:
+        return False, error_list
+    
+    return True, error_list
 
 def contact_message(data):
     message = f'Yangi Contact\nUser:{data['user']}\nPhone: {data['phone']}\nXabar:{data['message']}'
@@ -13,7 +36,7 @@ def contact_message(data):
 
 def markaziy_bank(list):
     url = 'https://cbu.uz/ru/arkhiv-kursov-valyut/json/'
-    response = requests.request.get(url).json()
+    response = requests.get(url).json()
     result = [x for x in response if x['Ccy'].lower in list]
     
     print("\nMarkaziy bankga borib keldi\n")

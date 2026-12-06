@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kodni tasdiqlash — 1news.uz</title>
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 16px 24px;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 24px;
+      font-weight: 800;
+      text-decoration: none;
+      color: #0f172a;
+    }
+    .logo-badge {
+      background: #1d4ed8;
+      color: #ffffff;
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+    .back-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: #475569;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: #1d4ed8; }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      padding: 36px 32px;
+      text-align: center;
+    }
+    .icon-circle {
+      width: 56px;
+      height: 56px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+    }
+    h1 { font-size: 23px; font-weight: 700; color: #0f172a; }
+    .subtitle {
+      font-size: 14px;
+      color: #64748b;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+    .subtitle strong { color: #0f172a; }
+    .otp-group {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 26px 0;
+    }
+    .otp-box {
+      width: 48px;
+      height: 54px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.1s;
+    }
+    .otp-box:focus {
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+      transform: translateY(-2px);
+    }
+    .btn-primary {
+      width: 100%;
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: #1e40af; }
+    .resend-area {
+      margin-top: 22px;
+      font-size: 14px;
+      color: #64748b;
+    }
+    .resend-btn {
+      background: none;
+      border: none;
+      color: #1d4ed8;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: none;
+    }
+    .resend-btn:hover { text-decoration: underline; }
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #e2e8f0;
+      padding: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-badge">1</span>
+        <span>news.uz</span>
+      </a>
+      <a href="login.html" class="back-link">← Orqaga qaytish</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="icon-circle">
+        <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+
+      <h1>Tasdiqlash kodini kiriting</h1>
+      <p class="subtitle">
+        Biz <strong id="target-contact">+998 90 *** ** 67</strong> raqamiga 6 xonali SMS kod yubordik.
+      </p>
+
+      <form action="index.html" method="GET">
+        <div class="otp-group">
+          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" />
+          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" />
+          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" />
+          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" />
+          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" />
+          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" />
+        </div>
+
+        <button type="submit" class="btn-primary">Tasdiqlash</button>
+      </form>
+
+      <div class="resend-area">
+        <span id="timer-text">Kodni qayta yuborish: <strong id="countdown">00:59</strong></span>
+        <button type="button" id="resend-btn" class="resend-btn">Kodni qayta yuborish</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    16+ © 2017–2026 1news.uz. Barcha huquqlar himoyalangan.
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const contact = params.get("phone") || params.get("identifier");
+    if (contact) document.getElementById("target-contact").textContent = contact;
+
+    const inputs = document.querySelectorAll(".otp-box");
+    inputs.forEach((input, idx) => {
+      input.addEventListener("input", (e) => {
+        e.target.value = e.target.value.replace(/[^0-9]/g, "");
+        if (e.target.value && idx < inputs.length - 1) inputs[idx + 1].focus();
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !e.target.value && idx > 0) inputs[idx - 1].focus();
+      });
+      input.addEventListener("paste", (e) => {
+        e.preventDefault();
+        const digits = e.clipboardData.getData("text").replace(/[^0-9]/g, "").slice(0, 6);
+        digits.split("").forEach((d, i) => { if (inputs[i]) inputs[i].value = d; });
+        if (digits.length) inputs[Math.min(digits.length, inputs.length - 1)].focus();
+      });
+    });
+
+    let sec = 59;
+    const countdown = document.getElementById("countdown");
+    const timerText = document.getElementById("timer-text");
+    const resendBtn = document.getElementById("resend-btn");
+
+    const timer = setInterval(() => {
+      sec--;
+      countdown.textContent = `00:${sec < 10 ? "0" + sec : sec}`;
+      if (sec <= 0) {
+        clearInterval(timer);
+        timerText.style.display = "none";
+        resendBtn.style.display = "inline-block";
+      }
+    }, 1000);
+
+    resendBtn.addEventListener("click", () => {
+      sec = 59;
+      resendBtn.style.display = "none";
+      timerText.style.display = "inline";
+    });
+  </script>
+
+</body>
+</html>

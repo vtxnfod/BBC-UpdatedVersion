@@ -136,6 +136,8 @@ MAILERS = {
     },
 }
 
+AUTH_USER_MODEL = 'SA.User'
+
 
 TG_TOKEN = os.getenv("TG_TOKEN")
 TG_USER_ID = os.getenv("TG_USER_ID")

@@ -1,6 +1,8 @@
 from django.db import models
 from django.utils import timezone
 from django.utils.text import slugify
+from SA.auth.models import User, Otp
+
 
 
 def THEME_CONTACT_CHOICES():
