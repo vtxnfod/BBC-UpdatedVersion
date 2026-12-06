@@ -67,8 +67,15 @@ def search(request):
     }
     return render(request, 'search.html', ctx)
 
-def view(request):
+def view(request, pk):
+    one_new = New.objects.filter(id=pk).first()
+    cat_news = New.objects.filter(category=one_new.category).order_by('-id')
+    
+    if not one_new:
+        return redirect('main')
     ctx={
+        'one_new':one_new,
+        'cat_news':cat_news,
     }
     return render(request, 'view.html', ctx)
 # Create your views here.
