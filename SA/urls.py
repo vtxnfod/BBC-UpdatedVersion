@@ -5,9 +5,9 @@ from SA.auth import views as auth_views
 
 urlpatterns = [
         path('', views.index, name = 'main'),
-        path('category/<slug>/', views.category, name = 'category'),
+        path('category/<slug:slug>/', views.category, name = 'category'),
         path('contact/', views.contact, name = 'contact'),
-        path('view/<pk>/', views.view, name = 'view'),
+        path('view/<int:pk>/', views.view, name = 'view'),
         path('search/', views.search, name = 'search'),
         
         # ---------------------------------------------

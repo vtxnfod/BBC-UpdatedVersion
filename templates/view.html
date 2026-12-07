@@ -1,34 +1,40 @@
 {% extends 'partials/base.html' %}
 {% load static %}
 
-{% block title %}{{ news_detail.title|default:"«Bahor ohanglari» festivali Buxoroda o'z eshiklarini ochdi" }} — 1news.uz{% endblock %}
-{% block meta_description %}{{ news_detail.short_description|default:"Uch kun davom etadigan festivalda hunarmandlar ko'rgazmasi, folklor konsertlari va milliy taomlar sayli bo'lib o'tadi." }}{% endblock %}
+{% block title %}{{ one_new.title }} — 1news.uz{% endblock %}
+{% block meta_description %}{{ one_new.short_description }}{% endblock %}
 
 {% block content %}
   <ol class="breadcrumb">
     <li><a href="{% url 'main' %}">Bosh sahifa</a></li>
-    <li><a href="{% if one_cat.slug %}{% url 'category' slug=one_cat.slug %}{% else %}#{% endif %}">{{one_new.category.cat_name}}</a></li>
-    <li><span aria-current="page">{{one_new.title}}</span></li>
+    <li>
+      {% if one_new.category.slug %}
+        <a href="{% url 'category' slug=one_new.category.slug %}">{{ one_new.category.cat_name }}</a>
+      {% else %}
+        <span>{{ one_new.category.cat_name }}</span>
+      {% endif %}
+    </li>
+    <li><span aria-current="page">{{ one_new.title }}</span></li>
   </ol>
 
   <div class="layout">
     <div>
       <article class="article">
         <header class="article__head">
-          <span class="tag tag--solid tag--culture">{{one_new.category.cat_name}}</span>
-          <h1 class="article__title">{{one_new.title}}</h1>
-          <p class="article__lead">{{one_new.short_description}}</p>
+          <span class="tag tag--solid tag--culture">{{ one_new.category.cat_name }}</span>
+          <h1 class="article__title">{{ one_new.title }}</h1>
+          <p class="article__lead">{{ one_new.short_description }}</p>
           <div class="article__bar">
             <div class="byline">
               <img src="{% static 'img/avatars/avatar-4.svg' %}" alt="">
               <div>
-                <b>Malika Rahimova</b>
-                <span>{{one_new.created_at}}</span>
+                <b>{{ one_new.author|default:"1news.uz tahririyati" }}</b>
+                <span>{{ one_new.created_at|date:"d.m.Y, H:i" }}</span>
               </div>
             </div>
             <div class="meta">
-              <span class="meta__views">{{one_new.views}}</span>
-              <span class="meta__comments">{{one_new.comments}}</span>
+              <span class="meta__views">{{ one_new.views }}</span>
+              <span class="meta__comments">{{ one_new.comments }}</span>
             </div>
             <div class="share">
               <a href="#" aria-label="Telegram"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 9-8.1c.4-.3-.1-.5-.6-.2L6.5 13.2 1.7 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg></a>
@@ -39,124 +45,46 @@
           </div>
         </header>
 
-        <figure class="article__cover">
-          <img src="{{one_new.image.url}}" alt="Fotosurat">
-          <figcaption>Illyustratsiya: 1news.uz</figcaption>
-        </figure>
+        {% if one_new.image %}
+          <figure class="article__cover">
+            <img src="{{ one_new.image.url }}" alt="{{ one_new.title }}">
+            <figcaption>Illyustratsiya: 1news.uz</figcaption>
+          </figure>
+        {% endif %}
 
         <div class="prose">
-          <p>Buxoroda an'anaviy «Bahor ohanglari» xalqaro festivali tantanali ravishda ochildi. Bu yil festival dasturiga 120 dan ortiq tadbir kiritilgan bo'lib, ular shaharning tarixiy markazidagi oltita maydonda bir vaqtning o'zida o'tkazilmoqda.</p>
-          <p>Tashkilotchilarning ma'lumotiga ko'ra, festivalga 30 dan ortiq mamlakatdan mehmonlar tashrif buyurgan. Ular orasida hunarmandlar, musiqachilar, rassomlar va pazandalik ustalari bor.</p>
+          {{ one_new.description|linebreaks }}
 
-          <h2>Hunarmandlar ko'rgazmasi</h2>
-          <p>Festivalning eng ko'p e'tibor qaratilgan qismi — hunarmandlar ko'rgazmasi bo'ldi. Bu yerda mehmonlar zardo'zlik, kulolchilik, misgarlik va ipak to'qish jarayonini o'z ko'zlari bilan kuzatishlari, hatto usta-klasslarda qatnashishlari mumkin.</p>
-
-          <blockquote>
-            «Biz uchun eng muhimi — yosh avlod ota-bobolarimiz hunarini o'z qo'li bilan his qilishi. Shuning uchun har bir ustaxona eshigi hamma uchun ochiq.»
-            <cite>— Festival tashkiliy qo'mitasi a'zosi</cite>
-          </blockquote>
-
-          <div class="gallery slider" data-slider>
-            <div class="gallery__head">
-              <b>Fotogalereya</b>
-              <span class="slider__nav">
-                <button type="button" class="slider__btn" data-prev aria-label="Oldingi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-                <button type="button" class="slider__btn" data-next aria-label="Keyingi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-              </span>
+          {% if one_new.images.all %}
+            <div class="gallery slider" data-slider>
+              <div class="gallery__head">
+                <b>Fotogalereya</b>
+                <span class="slider__nav">
+                  <button type="button" class="slider__btn" data-prev aria-label="Oldingi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                  <button type="button" class="slider__btn" data-next aria-label="Keyingi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                </span>
+              </div>
+              <div class="slider__track">
+                {% for img in one_new.images.all %}
+                  <figure>
+                    <img src="{{ img.image.url }}" alt="Surat" loading="lazy">
+                    <figcaption>{{ forloop.counter }} / {{ one_new.images.count }}</figcaption>
+                  </figure>
+                {% endfor %}
+              </div>
             </div>
-            <div class="slider__track">
-              {%for img in one_new.images.all%}
-              <figure>
-                <img src="{{one_new.image.url}}" alt="Surat" loading="lazy">
-                <figcaption>Hunarmandlar ko'rgazmasi · 1 / 4</figcaption>
-              </figure>
-              {%endfor%}
-            </div>
-          </div>
+          {% endif %}
+        </div>
 
         <footer class="article__foot">
           <div class="tags">
-            <a href="#" class="chip">#festival</a>
-            <a href="#" class="chip">#Buxoro</a>
-            <a href="#" class="chip">#hunarmandchilik</a>
-            <a href="#" class="chip">#madaniyat</a>
-            <a href="#" class="chip">#turizm</a>
+            <a href="#" class="chip">#{{ one_new.category.cat_name }}</a>
           </div>
-          <nav class="post-nav" aria-label="Boshqa maqolalar">
-            <a href="#">
-              <small><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg> Oldingi maqola</small>
-              Milliy teatrda yangi mavsum premyerasi: «Kecha va kunduz» sahnada
-            </a>
-            <a href="#">
-              <small>Keyingi maqola <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></small>
-              Marg'ilon ustalari ikat matolarini xalqaro ko'rgazmada namoyish etdi
-            </a>
-          </nav>
         </footer>
       </article>
 
       <section class="comments" id="comments">
-        <h2 class="comments__title">Izohlar <span>48</span></h2>
-        <div class="comment">
-          <img src="{% static 'img/avatars/avatar-2.svg' %}" alt="">
-          <div>
-            <div class="comment__head"><b>Nodira S.</b><time>2 soat oldin</time></div>
-            <p>Festival juda yaxshi tashkil qilingan ekan! O'tgan yili ham borgandik, bu yil hunarmandlar ko'rgazmasi ancha kengaygan.</p>
-            <div class="comment__actions">
-              <button type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg> 24</button>
-              <button type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> Javob berish</button>
-            </div>
-          </div>
-          <div class="comment__replies">
-            <div class="comment">
-              <img src="{% static 'img/avatars/avatar-5.svg' %}" alt="">
-              <div>
-                <div class="comment__head"><b>Sardor M.</b><time>1 soat oldin</time></div>
-                <p>Qo'shilaman, ayniqsa kulolchilik ustaxonasi zo'r bo'libdi. Bolalar bilan borishni tavsiya qilaman.</p>
-                <div class="comment__actions">
-                  <button type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg> 6</button>
-                  <button type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> Javob berish</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="comment">
-          <img src="{% static 'img/avatars/avatar-8.svg' %}" alt="">
-          <div>
-            <div class="comment__head"><b>Aziz Q.</b><time>3 soat oldin</time></div>
-            <p>Chiptalarni qayerdan olish mumkin? Kechki konsertlar bepulmi yoki pullik?</p>
-            <div class="comment__actions">
-              <button type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg> 3</button>
-              <button type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> Javob berish</button>
-            </div>
-          </div>
-          <div class="comment__replies">
-            <div class="comment">
-              <img src="{% static 'img/avatars/avatar-4.svg' %}" alt="">
-              <div>
-                <div class="comment__head"><b>1news.uz tahririyati</b><time>3 soat oldin</time></div>
-                <p>Assalomu alaykum! Barcha tadbirlarga kirish bepul, faqat kechki konsertlar uchun oldindan ro'yxatdan o'tish kerak.</p>
-                <div class="comment__actions">
-                  <button type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg> 15</button>
-                  <button type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> Javob berish</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="comment">
-          <img src="{% static 'img/avatars/avatar-6.svg' %}" alt="">
-          <div>
-            <div class="comment__head"><b>Gulnora T.</b><time>5 soat oldin</time></div>
-            <p>Buxoro haqiqatan ham bunday tadbirlar uchun eng mos shahar. Suratlar ajoyib chiqibdi!</p>
-            <div class="comment__actions">
-              <button type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg> 11</button>
-              <button type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> Javob berish</button>
-            </div>
-          </div>
-        </div>
-
+        <h2 class="comments__title">Izohlar <span>{{ one_new.comments }}</span></h2>
         <form action="#" method="post" class="comment-form">
           {% csrf_token %}
           <div class="comment-form__row">
@@ -174,24 +102,26 @@
       <section class="section" style="margin-top: 40px">
         <div class="section-head">
           <h2 class="section-title" style="--tag: var(--c-culture)">Mavzuga oid</h2>
-          <a href="#" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          {% if one_new.category.slug %}
+            <a href="{% url 'category' slug=one_new.category.slug %}" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          {% endif %}
         </div>
         <div class="grid grid--3">
-          {%for i in cat_news%}
-          <article class="card">
-            <div class="card__media">
-              <img src="{{i.image.url}}" alt="" loading="lazy">
-              <span class="tag tag--solid tag--culture">{{i.category.cat_name}}</span>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title"><a href="">{{i.title}}</a></h3>
-              <div class="meta">
-                <time class="meta__date">{{i.created_at}}</time>
-                <span class="meta__views">{{i.views}}</span>
+          {% for i in cat_news %}
+            <article class="card">
+              <div class="card__media">
+                {% if i.image %}<img src="{{ i.image.url }}" alt="{{ i.title }}" loading="lazy">{% endif %}
+                <span class="tag tag--solid tag--culture">{{ i.category.cat_name }}</span>
               </div>
-            </div>
-          </article>
-          {%endfor%}
+              <div class="card__body">
+                <h3 class="card__title"><a href="{% url 'view' pk=i.pk %}">{{ i.title }}</a></h3>
+                <div class="meta">
+                  <time class="meta__date">{{ i.created_at|date:"d.m.Y" }}</time>
+                  <span class="meta__views">{{ i.views }}</span>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
         </div>
       </section>
     </div>
@@ -203,68 +133,34 @@
           <span class="live">Jonli</span>
         </div>
         <ul class="feed">
-          <li class="feed__item">
-            <time>18:42</time>
-            <div>
-              <a href="#">Kichik biznes uchun yangi imtiyozli kredit dasturi ishga tushirildi</a>
-              <div><span class="tag tag--economy">Iqtisodiyot</span></div>
-            </div>
-          </li>
-          <li class="feed__item">
-            <time>18:15</time>
-            <div>
-              <a href="#">Terma jamoa saralash bosqichida muhim g'alabaga erishdi</a>
-              <div><span class="tag tag--sport">Sport</span></div>
-            </div>
-          </li>
-          <li class="feed__item">
-            <time>17:50</time>
-            <div>
-              <a href="#">Sun'iy intellekt bo'yicha milliy tadqiqot laboratoriyasi ochildi</a>
-              <div><span class="tag tag--tech">Texnologiya</span></div>
-            </div>
-          </li>
-          <li class="feed__item">
-            <time>17:22</time>
-            <div>
-              <a href="#">Viloyatlarda 20 ta yangi oilaviy poliklinika foydalanishga topshirildi</a>
-              <div><span class="tag tag--society">Jamiyat</span></div>
-            </div>
-          </li>
-          <li class="feed__item">
-            <time>16:58</time>
-            <div>
-              <a href="#">Iqlim sammiti: davlatlar yangi kelishuv loyihasini muhokama qilmoqda</a>
-              <div><span class="tag tag--world">Dunyo</span></div>
-            </div>
-          </li>
-          <li class="feed__item">
-            <time>16:30</time>
-            <div>
-              <a href="#">«Bahor ohanglari» festivali Buxoroda o'z eshiklarini ochdi</a>
-              <div><span class="tag tag--culture">Madaniyat</span></div>
-            </div>
-          </li>
+          {% for i in actual %}
+            <li class="feed__item">
+              <time>{{ i.created_at|date:"H:i" }}</time>
+              <div>
+                <a href="{% url 'view' pk=i.pk %}">{{ i.title }}</a>
+                <div><span class="tag tag--economy">{{ i.category.cat_name }}</span></div>
+              </div>
+            </li>
+          {% endfor %}
         </ul>
-        <a href="#" class="feed-box__more">Barcha yangiliklar</a>
+        <a href="{% if category.0.slug %}{% url 'category' slug=category.0.slug %}{% else %}#{% endif %}" class="feed-box__more">Barcha yangiliklar</a>
       </aside>
       <section class="widget">
         <h3 class="widget__title">Ommabop</h3>
         <ol class="ranked">
-          {%for i in actual|slice:':5'%}
-          <li>
+          {% for i in actual|slice:":5" %}
+            <li>
               <div>
-                <a href="view.html">{{ i.title }}</a>
+                <a href="{% url 'view' pk=i.pk %}">{{ i.title }}</a>
                 <div class="meta">
                   <time class="meta__date">{{ i.created_at|date:"d.m.Y" }}</time>
                   <span class="meta__views">{{ i.views }}</span>
                 </div>
               </div>
-          </li>
-          {%endfor%}
+            </li>
+          {% endfor %}
         </ol>
       </section>
-      <!-- Reklama: NeoCoder -->
       <a href="https://neocoder.netlify.app" class="ad" target="_blank" rel="noopener sponsored">
         <img src="{% static 'img/ads/neocoder-side.svg' %}" alt="NeoCoder — yozish tezligingizni bepul tekshiring" loading="lazy">
       </a>

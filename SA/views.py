@@ -30,6 +30,7 @@ def index(request):
 def category(request, slug):
     one_cat = get_object_or_404(Category, slug=slug)
     cat_news = New.objects.filter(category=one_cat).order_by('-id')
+    valuta_kurslari = markaziy_bank(['usd', 'eur', 'rub', 'gbp'])
 
     paginator = Paginator(cat_news, per_page=4)
     page_number = request.GET.get('page', 1)
@@ -40,6 +41,7 @@ def category(request, slug):
        'paginator':paginator,
        'one_cat':one_cat,
        'cat_news':cat_news,
+       'valuta_kurslari':valuta_kurslari,
     }
     return render(request, 'category.html', ctx)
 
@@ -62,20 +64,46 @@ def contact(request):
     return render(request, 'contact.html', ctx)
 
 def search(request):
+    key = request.GET.get('q', None)
+    if not key:
+        news = New.objects.all().order_by('-id')[2:6]
+        return render(request, 'search.html', {'some_news':news})
+    
+    news = New.objects.filter(
+        Q(title__icontains = key) |
+        Q(short_desc__icontains = key) |
+        Q(description__icontains = key) |
+        Q(category__cat_name__icontains = key) |
+        Q(tags__icontains = key)
+    )
+    
+    page = request.GET.get('page', 1)
+    paginator = Paginator(news, per_page=2)
+    result = paginator.get_page(page)
 
     ctx={
+       'key':key,
+       'page':int(page),
+       'paginator':paginator,
+       'news':result,
+       'count':paginator.count
     }
     return render(request, 'search.html', ctx)
 
 def view(request, pk):
     one_new = New.objects.filter(id=pk).first()
+    if not one_new:
+        return redirect('main')
     cat_news = New.objects.filter(category=one_new.category).order_by('-id')
+    valuta_kurslari = markaziy_bank(['usd', 'eur', 'rub', 'gbp'])
+    
     
     if not one_new:
         return redirect('main')
     ctx={
         'one_new':one_new,
         'cat_news':cat_news,
+        'valuta_kurslari':valuta_kurslari,
     }
     return render(request, 'view.html', ctx)
 # Create your views here.

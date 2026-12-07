@@ -13,7 +13,7 @@
         </div>
         <div class="card__body">
           <span class="tag tag--solid tag--culture">{{ news.0.category.cat_name }}</span>
-          <h2 class="card__title"><a href="view.html">{{ news.0.title }}</a></h2>
+          <h2 class="card__title"><a href="{% url 'view' pk=news.0.pk %}">{{ news.0.title }}</a></h2>
           <p class="card__excerpt">{{ news.0.short_description }}</p>
           <div class="meta">
             <time class="meta__date">{{ news.0.created_at|date:"d.m.Y" }}</time>
@@ -31,7 +31,7 @@
         </div>
         <div class="card__body">
           <span class="tag tag--solid tag--economy">{{ i.category.cat_name }}</span>
-          <h3 class="card__title"><a href="#">{{ i.title }}</a></h3>
+          <h3 class="card__title"><a href="{% url 'view' pk=i.pk %}">{{ i.title }}</a></h3>
           <div class="meta">
             <time class="meta__date">{{ i.created_at|date:"d.m.Y" }}</time>
             <span class="meta__views">{{ i.views }}</span>
@@ -50,7 +50,7 @@
           <li class="feed__item">
             <time>{{ i.created_at|date:"d.m.y" }}</time>
             <div>
-              <a href="view.html">{{ i.title }}</a>
+              <a href="{% url 'view' pk=i.pk %}">{{ i.title }}</a>
               <div><span class="tag tag--economy">{{ i.category.cat_name }}</span></div>
             </div>
           </li>
@@ -73,7 +73,7 @@
             <span class="tag tag--solid tag--tech">{{ i.category.cat_name }}</span>
           </div>
           <div class="card__body">
-            <h3 class="card__title"><a href="view.html">{{ i.title }}</a></h3>
+            <h3 class="card__title"><a href="{% url 'view' pk=i.pk %}">{{ i.title }}</a></h3>
             <div class="meta">
               <time class="meta__date">{{ i.created_at|date:"d.m.Y" }}</time>
               <span class="meta__views">{{ i.views }}</span>
@@ -84,7 +84,6 @@
     </div>
   </section>
 
-  <!-- Reklama: NeoCoder (telefonda kvadrat banner ko'rsatiladi) -->
   <a href="https://neocoder.netlify.app" class="ad ad--wide" target="_blank" rel="noopener sponsored">
     <picture>
       <source media="(max-width: 768px)" srcset="{% static 'img/ads/neocoder-side.svg' %}">
@@ -107,7 +106,7 @@
                 <span class="tag tag--solid tag--incident">Hodisalar</span>
               </div>
               <div class="card__body">
-                <h3 class="card__title"><a href="view.html">{{ news.0.title }}</a></h3>
+                <h3 class="card__title"><a href="{% url 'view' pk=news.0.pk %}">{{ news.0.title }}</a></h3>
                 <p class="card__excerpt">{{ news.0.short_description }}</p>
                 <div class="meta">
                   <time class="meta__date">{{ news.0.created_at|date:"d.m.Y" }}</time>
@@ -126,7 +125,7 @@
                 </div>
                 <div class="card__body">
                   <span class="tag tag--incident">{{ i.category.cat_name }}</span>
-                  <h3 class="card__title"><a href="view.html">{{ i.title }}</a></h3>
+                  <h3 class="card__title"><a href="{% url 'view' pk=i.pk %}">{{ i.title }}</a></h3>
                   <div class="meta">
                     <time class="meta__date">{{ i.created_at|date:"d.m.Y" }}</time>
                   </div>
@@ -150,7 +149,7 @@
                 <span class="tag tag--solid tag--politics">{{ i.category.cat_name }}</span>
               </div>
               <div class="card__body">
-                <h3 class="card__title"><a href="view.html">{{ i.title }}</a></h3>
+                <h3 class="card__title"><a href="{% url 'view' pk=i.pk %}">{{ i.title }}</a></h3>
                 <p class="card__excerpt">{{ i.short_description }}</p>
                 <div class="meta">
                   <time class="meta__date">{{ i.created_at|date:"d.m.Y" }}</time>
@@ -169,7 +168,7 @@
               </div>
               <div class="card__body">
                 <span class="tag tag--world">{{ i.category.cat_name }}</span>
-                <h3 class="card__title"><a href="view.html">{{ i.title }}</a></h3>
+                <h3 class="card__title"><a href="{% url 'view' pk=i.pk %}">{{ i.title }}</a></h3>
                 <div class="meta">
                   <time class="meta__date">{{ i.created_at|date:"d.m.Y" }}</time>
                 </div>
@@ -245,7 +244,6 @@
           <button type="submit" class="btn btn--block">Obuna bo'lish</button>
         </form>
       </section>
-      <!-- Reklama: NeoCoder -->
       <a href="https://neocoder.netlify.app" class="ad" target="_blank" rel="noopener sponsored">
         <img src="{% static 'img/ads/neocoder-side.svg' %}" alt="NeoCoder — yozish tezligingizni bepul tekshiring" loading="lazy">
       </a>
@@ -254,12 +252,11 @@
 {% endblock %}
 
 {% block after_main %}
-  <!-- Madaniyat lentasi -->
   <section class="band">
     <div class="container">
       <div class="section-head">
         <h2 class="section-title" style="--tag: var(--c-culture)">Madaniyat</h2>
-        <a href="{% if category.0.slug %}{% url 'category' slug=category.0.slug %}{% else %}#{% endif %}" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="{% if madaniyat_news.0.category.slug %}{% url 'category' slug=madaniyat_news.0.category.slug %}{% else %}#{% endif %}" class="section-link">Barchasi <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <div class="mosaic">
         {% if madaniyat_news %}
@@ -269,7 +266,7 @@
             </div>
             <div class="card__body">
               <span class="tag tag--solid tag--culture">{{ madaniyat_news.0.category.cat_name }}</span>
-              <h3 class="card__title"><a href="view.html">{{ madaniyat_news.0.title }}</a></h3>
+              <h3 class="card__title"><a href="{% url 'view' pk=madaniyat_news.0.pk %}">{{ madaniyat_news.0.title }}</a></h3>
               <p class="card__excerpt">{{ madaniyat_news.0.short_description }}</p>
               <div class="meta">
                 <time class="meta__date">{{ madaniyat_news.0.created_at|date:"d.m.Y" }}</time>
@@ -287,7 +284,7 @@
             </div>
             <div class="card__body">
               <span class="tag tag--solid tag--culture">{{ i.category.cat_name }}</span>
-              <h3 class="card__title"><a href="view.html">{{ i.title }}</a></h3>
+              <h3 class="card__title"><a href="{% url 'view' pk=i.pk %}">{{ i.title }}</a></h3>
               <div class="meta">
                 <time class="meta__date">{{ i.created_at|date:"d.m.Y" }}</time>
                 <span class="meta__views">{{ i.views }}</span>
