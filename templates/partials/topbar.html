@@ -4,7 +4,11 @@
       <span class="topbar__date">Shanba, 31 oktabr 2026</span>
       <ul class="rates">
         {% for v in valutalar %}
-          <li>{{ v.Ccy }} <b>{{ v.Rate }}</b> <span class="up">▲</span></li>
+          {%if v.Diff > 0 %}
+            <li>{{ v.Ccy }} <b>{{ v.Rate }}</b> <span class="up">▲</span></li>
+          {%elif v.Diff < 0%}
+            <li>{{ v.Ccy }} <b>{{ v.Rate }}</b> <span class="down">▼</span></li>
+          {%endif%}
         {% endfor %}
       </ul>
     </div>
