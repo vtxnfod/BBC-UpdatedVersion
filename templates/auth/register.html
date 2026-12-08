@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ro‘yxatdan o‘tish — 1news.uz</title>
-  <script src="https://tailwindcss.com"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -69,6 +68,19 @@
     .card-header { text-align: center; margin-bottom: 24px; }
     .card-header h1 { font-size: 24px; font-weight: 700; color: #0f172a; }
     .card-header p { font-size: 14px; color: #64748b; margin-top: 6px; }
+    .alert-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+    .alert-error ul {
+      margin-top: 6px;
+      padding-left: 18px;
+    }
     .form-group { margin-bottom: 15px; }
     label {
       display: block;
@@ -78,7 +90,7 @@
       margin-bottom: 6px;
     }
     .optional { color: #94a3b8; font-weight: 400; font-size: 12px; }
-    input[type="text"], input[type="tel"], input[type="email"], input[type="password"] {
+    input[type="text"], input[type="tel"], input[type="email"], input[type="password"], input[type="number"] {
       width: 100%;
       padding: 11px 14px;
       border: 1px solid #cbd5e1;
@@ -145,11 +157,10 @@
 
   <header>
     <div class="header-inner">
-      <a href="index.html" class="logo">
+      <a href="{% url 'main' %}" class="logo">
         <span class="logo-badge">1</span>
         <span>news.uz</span>
       </a>
-      <a href="index.html" class="back-link">← Asosiy sahifa</a>
     </div>
   </header>
 
@@ -160,20 +171,35 @@
         <p>Yangi hisob yaratish uchun ma’lumotlarni kiriting</p>
       </div>
 
-      <form action="otp.html" method="GET">
+      {% if error %}
+        <div class="alert-error">
+          <strong>{{ error }}</strong>
+          {% if error_list %}
+            <ul>
+              {% for err in error_list %}
+                <li>{{ err }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <form action="{% url 'register' %}" method="POST">
+        {% csrf_token %}
+
         <div class="form-group">
-          <label for="fullname">Ism va familiya</label>
-          <input type="text" id="fullname" name="fullname" required placeholder="Jasur Karimov" />
+          <label for="name">Ism va familiya</label>
+          <input type="text" id="name" name="name" value="{{ request.POST.name|default:'' }}" required placeholder="Jasur Karimov" />
         </div>
 
         <div class="form-group">
           <label for="phone">Telefon raqam</label>
-          <input type="tel" id="phone" name="phone" required placeholder="+998 90 123 45 67" />
+          <input type="tel" id="phone" name="phone" value="{{ request.POST.phone|default:'' }}" required placeholder="998901234567" />
         </div>
 
         <div class="form-group">
-          <label for="email">Elektron pochta <span class="optional">(ixtiyoriy)</span></label>
-          <input type="email" id="email" name="email" placeholder="name@mail.uz" />
+          <label for="age">Yosh</label>
+          <input type="number" id="age" name="age" value="{{ request.POST.age|default:'' }}" required min="18" placeholder="18" />
         </div>
 
         <div class="form-group">
@@ -181,18 +207,16 @@
           <input type="password" id="password" name="password" required minlength="6" placeholder="Kamida 6 ta belgi" />
         </div>
 
-        <div class="terms-row">
-          <input type="checkbox" id="terms" required />
-          <label for="terms" style="margin:0; font-weight:400;">
-            Men <a href="#">Foydalanish shartlari</a> va <a href="#">Maxfiylik siyosati</a>ga roziman.
-          </label>
-        </div>
+        <div class="form-group">
+          <label for="password_conf">Parolni takrorlang</label>
+          <input type="password" id="password_conf" name="password_conf" required minlength="6" placeholder="Parolni qayta kiriting" />
+        </div>        
 
         <button type="submit" class="btn-primary">Davom etish</button>
       </form>
 
       <div class="card-footer">
-        Hisobingiz bormi? <a href="login.html">Tizimga kirish</a>
+        Hisobingiz bormi? <a href="{% url 'login' %}">Tizimga kirish</a>
       </div>
     </div>
   </main>

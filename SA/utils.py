@@ -27,11 +27,12 @@ def check_password_is_valid(password: str):
     return True, error_list
 
 def contact_message(data):
-    message = f'Yangi Contact\nUser:{data['user']}\nPhone: {data['phone']}\nXabar:{data['message']}'
+    message = data
     token = settings.TG_TOKEN
     user_id = settings.TG_USER_ID
     url = f"https://api.telegram.org/bot{token}/sendMessage?chat_id={user_id}&text={message}&parse_mode=HTML"
     requests.get(url)
+    return True
 
 
 def markaziy_bank(lst):

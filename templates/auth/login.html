@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tizimga kirish — 1news.uz</title>
-  <script src="https://tailwindcss.com"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -152,11 +151,10 @@
 
   <header>
     <div class="header-inner">
-      <a href="{% url 'home' %}" class="logo">
+      <a href="{% url 'main' %}" class="logo">
         <span class="logo-badge">1</span>
         <span>news.uz</span>
       </a>
-      <a href="{% url 'home' %}" class="back-link">← Asosiy sahifa</a>
     </div>
   </header>
 
@@ -180,7 +178,7 @@
         </div>
       {% endif %}
 
-      <form action="" method="POST">
+      <form action="{% url 'login' %}" method="POST">
         {% csrf_token %}
 
         <div class="form-group">

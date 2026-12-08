@@ -75,7 +75,7 @@ class Otp(models.Model):
         
     def check_time(self, minut=3):
         created = self.created
-        now = datetime.datetime.now()
+        now = datetime.datetime.now(created.tzinfo)
         farq = (now - created).total_seconds()
         
         if farq > minut * 60:

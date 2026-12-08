@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kodni tasdiqlash — 1news.uz</title>
-  <script src="https://tailwindcss.com"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -86,6 +85,15 @@
       line-height: 1.5;
     }
     .subtitle strong { color: #0f172a; }
+    .alert-error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-top: 18px;
+    }
     .otp-group {
       display: flex;
       justify-content: center;
@@ -150,11 +158,10 @@
 
   <header>
     <div class="header-inner">
-      <a href="index.html" class="logo">
+      <a href="{% url 'main' %}" class="logo">
         <span class="logo-badge">1</span>
         <span>news.uz</span>
       </a>
-      <a href="login.html" class="back-link">← Orqaga qaytish</a>
     </div>
   </header>
 
@@ -168,17 +175,24 @@
 
       <h1>Tasdiqlash kodini kiriting</h1>
       <p class="subtitle">
-        Biz <strong id="target-contact">+998 90 *** ** 67</strong> raqamiga 6 xonali SMS kod yubordik.
+        Biz <strong id="target-contact">telegram botga</strong> 6 xonali kod yubordik.
       </p>
 
-      <form action="index.html" method="GET">
+      {% if error %}
+        <div class="alert-error">
+          <strong>{{ error }}</strong>
+        </div>
+      {% endif %}
+
+      <form action="{% url 'otp' %}" method="POST">
+        {% csrf_token %}
         <div class="otp-group">
-          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" />
-          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" />
-          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" />
-          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" />
-          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" />
-          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" />
+          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" name="otp1" autocomplete="off" />
+          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" name="otp2" autocomplete="off" />
+          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" name="otp3" autocomplete="off" />
+          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" name="otp4" autocomplete="off" />
+          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" name="otp5" autocomplete="off" />
+          <input type="text" inputmode="numeric" maxlength="1" required class="otp-box" name="otp6" autocomplete="off" />
         </div>
 
         <button type="submit" class="btn-primary">Tasdiqlash</button>

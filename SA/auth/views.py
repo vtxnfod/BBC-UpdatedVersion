@@ -33,25 +33,8 @@ def sign_in(request):
             ctx['error'] = "Parol Notog'ri"
             return render(request, 'auth/login.html', ctx)
         
-        extra = {
-            "data": code_decoder(str({'user_id': user.id}))
-        }
-        
-        code = random.randint(100000, 999999)
-        contact_message(f"Sizning otp codingiz: {code}")
-        
-        token = f"{uuid.uuid4()}${code}${generate_key(20)}"
-        shifr = code_decoder(token, l=2)
-                
-        otp = Otp.objects.create(
-            key=shifr,
-            mobile=phone,
-            extra=extra,
-            by='login'
-        )
-        
-        request.session['otp_token'] = otp.key
-        return redirect('otp')
+        dj_login(request, user)
+        return redirect('main')
             
     return render(request, 'auth/login.html', ctx)
 
@@ -76,8 +59,8 @@ def register(request):
             ctx['error'] = "Ma'lumotlar to'lliq emas"
             return render(request, 'auth/register.html', ctx)
         
-        if int(age) < 18:
-            ctx['error'] = 'Qatga?'
+        if not str(age).isdigit() or int(age) < 18:
+            ctx['error'] = 'Yosh togri kelmaydi'
             return render(request, 'auth/register.html', ctx)
         
         if password_conf != password:
@@ -97,13 +80,15 @@ def register(request):
         
         user_data = {
             'phone': phone,
-            'age': age,
+            'age': int(age),
             'name': name,
             'password': password
         }
                 
         code = random.randint(100000, 999999)
-        contact_message(f"Sizning otp codingiz: {code}")
+        if not contact_message(f"Sizning otp codingiz: {code}"):
+            ctx['error'] = "Kodni Telegramga yuborib bo'lmadi"
+            return render(request, 'auth/register.html', ctx)
         
         token = f"{uuid.uuid4()}${code}${generate_key(20)}"
         shifr = code_decoder(token, l=2)
@@ -157,6 +142,10 @@ def otp(request):
             ctx['error'] = "Token uchun ajratilgan vaqt tugadi"
             return render(request, 'auth/otp.html', ctx)
     
+        if getattr(baza_otp, 'tries', 0) >= 5:
+            ctx['error'] = "Urinishlar limiti tugadi. Qaytadan urinib ko'ring"
+            return render(request, 'auth/otp.html', ctx)
+        
         baza_code = code_decoder(otp_token, l=2, decode=True).split('$')[1]
         if str(baza_code) != str(code):
             baza_otp.add_tries()
@@ -174,6 +163,6 @@ def otp(request):
             
         dj_login(request, user)
         baza_otp.make_expire(conf=True)
-        return redirect('home')
+        return redirect('main')
     
     return render(request, 'auth/otp.html', ctx)
