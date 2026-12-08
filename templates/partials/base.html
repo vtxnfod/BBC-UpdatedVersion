@@ -23,6 +23,12 @@
         else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.setAttribute('data-theme', 'dark');
       } catch (e) {}
     </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        corePlugins: { preflight: false }
+      }
+    </script>
     {% block extra_head %}{% endblock %}
   </head>
   <body>

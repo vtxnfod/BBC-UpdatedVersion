@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Category, Contact, New, Comment
+from .models import Category, Contact, New
 from django.core.paginator import Paginator
 from django.db.models import Q
 from .forms import ContactForm
@@ -63,32 +63,30 @@ def contact(request):
         return render(request, 'contact.html', ctx)
     return render(request, 'contact.html', ctx)
 
-
-
-def search(request, pk):
-    key = request.GET.get('q', '').strip()
+def search(request):
+    key = request.GET.get('q', None)
     if not key:
         news = New.objects.all().order_by('-id')[2:6]
-        return render(request, 'search.html', {'news': news})
-
+        return render(request, 'search.html', {'some_news': news})
+    
     news = New.objects.filter(
         Q(title__icontains=key) |
-        Q(short_description__icontains=key) |  
+        Q(short_description__icontains=key) |
         Q(description__icontains=key) |
-        Q(category__cat_name__icontains=key)
-    ).order_by('-id')
+        Q(category__cat_name__icontains=key) |
+        Q(hashtag__icontains=key)
+    )
     
-    
-
     page = request.GET.get('page', 1)
     paginator = Paginator(news, per_page=2)
     result = paginator.get_page(page)
 
     ctx = {
         'key': key,
+        'page': int(page),
         'paginator': paginator,
         'news': result,
-        'count': paginator.count,
+        'count': paginator.count
     }
     return render(request, 'search.html', ctx)
 
@@ -96,29 +94,16 @@ def view(request, pk):
     one_new = New.objects.filter(id=pk).first()
     if not one_new:
         return redirect('main')
-
-    if request.method == 'POST':
-        user = request.POST.get('user', '').strip()
-        text = request.POST.get('text', '').strip()
-        parent_id = request.POST.get('parent')
-
-        if user and text:
-            parent_comment = None
-            if parent_id:
-                parent_comment = Comment.objects.filter(id=parent_id, new=one_new).first()
-
-            Comment.objects.create(new=one_new,parent=parent_comment,user=user,text=text,)
-            return redirect('view', pk=one_new.id)
-
-    comments = Comment.objects.filter(new=one_new, is_subcomment=False).order_by('-id')
-    total_comments = Comment.objects.filter(new=one_new).count()
-    cat_news = New.objects.filter(category=one_new.category).exclude(id=one_new.id).order_by('-id')[:3]
-
-    ctx = {
-        'one_new': one_new,
-        'comments': comments,
-        'total_comments': total_comments,
-        'cat_news': cat_news,
+    cat_news = New.objects.filter(category=one_new.category).order_by('-id')
+    valuta_kurslari = markaziy_bank(['usd', 'eur', 'rub', 'gbp'])
+    
+    
+    if not one_new:
+        return redirect('main')
+    ctx={
+        'one_new':one_new,
+        'cat_news':cat_news,
+        'valuta_kurslari':valuta_kurslari,
     }
     return render(request, 'view.html', ctx)
 # Create your views here.

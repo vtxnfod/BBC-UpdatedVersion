@@ -1,7 +1,7 @@
 {% extends 'partials/base.html' %}
 {% load static %}
 
-{% block title %}{% if key %}Qidiruv: {{ key }}{% else %}Qidiruv{% endif %} — 1news.uz{% endblock %}
+{% block title %}Qidiruv: festival — 1news.uz{% endblock %}
 {% block meta_description %}1news.uz saytidan qidiruv natijalari.{% endblock %}
 
 {% block content %}
@@ -11,95 +11,149 @@
   </ol>
 
   <section class="search-hero">
-    {% if key %}
-      <h1>«<span>{{ key }}</span>» so'zi bo'yicha {{ count }} ta natija topildi</h1>
-    {% else %}
-      <h1>Sayt bo'ylab qidiruv</h1>
-    {% endif %}
-
-    <form action="{% url 'search' %}" method="get" class="search-form" role="search">
+    <h1>«<span>festival</span>» so'zi bo'yicha 40 ta natija topildi</h1>
+    <form action="search.html" method="get" class="search-form" role="search">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input type="search" name="q" value="{{ key|default:'' }}" placeholder="Qidiruv so'zini kiriting..." aria-label="Qidiruv so'zi">
+      <input type="search" name="q" value="festival" placeholder="Qidiruv so'zini kiriting..." aria-label="Qidiruv so'zi">
       <button type="submit" class="btn">Qidirish</button>
     </form>
-
     <div class="search-tools">
       <div class="filters" style="margin: 0">
-        <a href="{% url 'search' %}{% if key %}?q={{ key }}{% endif %}" class="chip is-active">Barchasi{% if key %} ({{ count }}){% endif %}</a>
-        {% for cat in categories %}
-          <a href="{% url 'category' slug=cat.slug %}" class="chip">{{ cat.cat_name }}</a>
-        {% endfor %}
+        <a href="#" class="chip is-active">Barchasi (40)</a>
+        <a href="#" class="chip">Madaniyat (18)</a>
+        <a href="#" class="chip">Jamiyat (12)</a>
+        <a href="#" class="chip">Sport (6)</a>
+        <a href="#" class="chip">Dunyo (4)</a>
       </div>
+      <select class="select" aria-label="Saralash">
+        <option>Avval yangilari</option>
+        <option>Avval eskilari</option>
+        <option>Ommabopligi bo'yicha</option>
+      </select>
     </div>
   </section>
 
   <div class="layout">
     <div>
       <div class="list-cards">
-        {% for i in news%}
-          <article class="list-card">
-            <div class="card__media">
-              {% if i.image %}
-                <img src="{{ i.image.url }}" alt="{{ i.title }}" loading="lazy">
-              {% else %}
-                <img src="{% static 'img/news/bazaar.svg' %}" alt="{{ i.title }}" loading="lazy">
-              {% endif %}
+        <article class="list-card">
+          <div class="card__media">
+            <img src="{% static 'img/news/bazaar.svg' %}" alt="" loading="lazy">
+          </div>
+          <div class="card__body">
+            <span class="tag tag--culture">Madaniyat</span>
+            <h3 class="card__title"><a href="view.html">«Bahor ohanglari» <mark>festival</mark>i Buxoroda o'z eshiklarini ochdi</a></h3>
+            <p class="card__excerpt">Uch kun davom etadigan <mark>festival</mark>da hunarmandlar ko'rgazmasi, folklor konsertlari va milliy taomlar sayli bo'lib o'tadi.</p>
+            <div class="meta">
+              <time class="meta__date">31.10.2026</time>
+              <span class="meta__views">12 480</span>
+              <span class="meta__comments">3</span>
             </div>
-            <div class="card__body">
-              <span class="tag tag--culture">{{ i.category.cat_name }}</span>
-              <h3 class="card__title"><a href="{% url 'view' pk=i.pk %}">{{ i.title }}</a></h3>
-              <p class="card__excerpt">{{ i.short_description }}</p>
-              <div class="meta">
-                <time class="meta__date">{{ i.created_at|date:"d.m.Y" }}</time>
-                <span class="meta__views">{{ i.views }}</span>
-                <span class="meta__comments">{{ i.comments }}</span>
-              </div>
+          </div>
+        </article>
+        <article class="list-card">
+          <div class="card__media">
+            <img src="{% static 'img/news/music.svg' %}" alt="" loading="lazy">
+          </div>
+          <div class="card__body">
+            <span class="tag tag--culture">Madaniyat</span>
+            <h3 class="card__title"><a href="view.html">Dutor ijrochilari <mark>tanlov</mark>ida 12 viloyatdan 80 nafar ishtirokchi bellashdi</a></h3>
+            <p class="card__excerpt">Tanlov g'oliblari xalqaro maqom festivalida mamlakat sharafini himoya qiladi.</p>
+            <div class="meta">
+              <time class="meta__date">30.10.2026</time>
+              <span class="meta__views">8 905</span>
+              <span class="meta__comments">10</span>
             </div>
-          </article>
-        {% empty %}
-          <p>«{{ key }}» so'zi bo'yicha hech narsa topilmadi.</p>
-        {% endfor %}
+          </div>
+        </article>
+        <article class="list-card">
+          <div class="card__media">
+            <img src="{% static 'img/news/culture-ikat.svg' %}" alt="" loading="lazy">
+          </div>
+          <div class="card__body">
+            <span class="tag tag--culture">Madaniyat</span>
+            <h3 class="card__title"><a href="view.html">Marg'ilon ustalari ikat matolarini xalqaro <mark>ko'rgazma</mark>da namoyish etdi</a></h3>
+            <p class="card__excerpt">Qo'lda to'qilgan atlas va adras namunalari dizaynerlar va kolleksionerlar tomonidan yuqori baholandi.</p>
+            <div class="meta">
+              <time class="meta__date">30.10.2026</time>
+              <span class="meta__views">6 312</span>
+              <span class="meta__comments">17</span>
+            </div>
+          </div>
+        </article>
+        <article class="list-card">
+          <div class="card__media">
+            <img src="{% static 'img/news/culture-theatre.svg' %}" alt="" loading="lazy">
+          </div>
+          <div class="card__body">
+            <span class="tag tag--culture">Madaniyat</span>
+            <h3 class="card__title"><a href="view.html">Milliy teatrda yangi mavsum premyerasi: «Kecha va kunduz» sahnada</a></h3>
+            <p class="card__excerpt">Spektakl rejissyori klassik asarni zamonaviy sahna tili va jonli musiqa bilan qayta talqin qildi.</p>
+            <div class="meta">
+              <time class="meta__date">29.10.2026</time>
+              <span class="meta__views">5 770</span>
+              <span class="meta__comments">24</span>
+            </div>
+          </div>
+        </article>
+        <article class="list-card">
+          <div class="card__media">
+            <img src="{% static 'img/news/road.svg' %}" alt="" loading="lazy">
+          </div>
+          <div class="card__body">
+            <span class="tag tag--sport">Sport</span>
+            <h3 class="card__title"><a href="view.html">Toshkent marafonida 15 mingdan ortiq yuguruvchi ishtirok etdi</a></h3>
+            <p class="card__excerpt">Marafon yo'nalishi shaharning asosiy ko'chalari va bog'lari bo'ylab o'tdi.</p>
+            <div class="meta">
+              <time class="meta__date">29.10.2026</time>
+              <span class="meta__views">4 118</span>
+              <span class="meta__comments">31</span>
+            </div>
+          </div>
+        </article>
+        <article class="list-card">
+          <div class="card__media">
+            <img src="{% static 'img/news/society.svg' %}" alt="" loading="lazy">
+          </div>
+          <div class="card__body">
+            <span class="tag tag--society">Jamiyat</span>
+            <h3 class="card__title"><a href="view.html">Ko'ngillilar harakati: 5 mingdan ortiq yoshlar ekologik aksiyaga qo'shildi</a></h3>
+            <p class="card__excerpt">Aksiya davomida 12 ta shaharda bog'lar tozalandi va 40 mingdan ortiq ko'chat o'tqazildi.</p>
+            <div class="meta">
+              <time class="meta__date">28.10.2026</time>
+              <span class="meta__views">3 902</span>
+              <span class="meta__comments">38</span>
+            </div>
+          </div>
+        </article>
       </div>
 
-      {% if news and paginator.num_pages > 1 %}
-        <nav class="pagination" aria-label="Sahifalar">
-          {% if news.has_previous %}
-            <a href="?q={{ key }}&page={{ news.previous_page_number }}" aria-label="Oldingi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
-          {% else %}
-            <span class="is-disabled"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span>
-          {% endif %}
-
-          {% for num in paginator.page_range %}
-            {% if num == news.number %}
-              <a href="?q={{ key }}&page={{ num }}" class="is-active">{{ num }}</a>
-            {% else %}
-              <a href="?q={{ key }}&page={{ num }}">{{ num }}</a>
-            {% endif %}
-          {% endfor %}
-
-          {% if news.has_next %}
-            <a href="?q={{ key }}&page={{ news.next_page_number }}" aria-label="Keyingi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-          {% else %}
-            <span class="is-disabled"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
-          {% endif %}
-        </nav>
-      {% endif %}
+      <nav class="pagination" aria-label="Sahifalar">
+        <span class="is-disabled"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span>
+        <a href="#" class="is-active">1</a>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a href="#">4</a>
+        <span>…</span>
+        <a href="#">12</a>
+        <a href="#" aria-label="Keyingi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+      </nav>
     </div>
 
     <div class="sidebar">
       <section class="widget">
         <h3 class="widget__title">Ommabop teglar</h3>
         <div class="tags">
-          <a href="{% url 'search' %}?q=festival" class="chip">#festival</a>
-          <a href="{% url 'search' %}?q=iqtisodiyot" class="chip">#iqtisodiyot</a>
-          <a href="{% url 'search' %}?q=sport" class="chip">#sport</a>
-          <a href="{% url 'search' %}?q=texnologiya" class="chip">#texnologiya</a>
-          <a href="{% url 'search' %}?q=ta'lim" class="chip">#ta'lim</a>
-          <a href="{% url 'search' %}?q=Toshkent" class="chip">#Toshkent</a>
-          <a href="{% url 'search' %}?q=madaniyat" class="chip">#madaniyat</a>
-          <a href="{% url 'search' %}?q=ekologiya" class="chip">#ekologiya</a>
-          <a href="{% url 'search' %}?q=startap" class="chip">#startap</a>
-          <a href="{% url 'search' %}?q=sog'liq" class="chip">#sog'liq</a>
+          <a href="search.html" class="chip">#festival</a>
+          <a href="search.html" class="chip">#iqtisodiyot</a>
+          <a href="search.html" class="chip">#sport</a>
+          <a href="search.html" class="chip">#texnologiya</a>
+          <a href="search.html" class="chip">#ta'lim</a>
+          <a href="search.html" class="chip">#Toshkent</a>
+          <a href="search.html" class="chip">#madaniyat</a>
+          <a href="search.html" class="chip">#ekologiya</a>
+          <a href="search.html" class="chip">#startap</a>
+          <a href="search.html" class="chip">#sog'liq</a>
         </div>
       </section>
       <aside class="feed-box">
@@ -108,17 +162,50 @@
           <span class="live">Jonli</span>
         </div>
         <ul class="feed">
-          {% for i in actual %}
-            <li class="feed__item">
-              <time>{{ i.created_at|date:"H:i" }}</time>
-              <div>
-                <a href="{% url 'view' pk=i.pk %}">{{ i.title }}</a>
-                <div><span class="tag tag--economy">{{ i.category.cat_name }}</span></div>
-              </div>
-            </li>
-          {% endfor %}
+          <li class="feed__item">
+            <time>18:42</time>
+            <div>
+              <a href="view.html">Kichik biznes uchun yangi imtiyozli kredit dasturi ishga tushirildi</a>
+              <div><span class="tag tag--economy">Iqtisodiyot</span></div>
+            </div>
+          </li>
+          <li class="feed__item">
+            <time>18:15</time>
+            <div>
+              <a href="view.html">Terma jamoa saralash bosqichida muhim g'alabaga erishdi</a>
+              <div><span class="tag tag--sport">Sport</span></div>
+            </div>
+          </li>
+          <li class="feed__item">
+            <time>17:50</time>
+            <div>
+              <a href="view.html">Sun'iy intellekt bo'yicha milliy tadqiqot laboratoriyasi ochildi</a>
+              <div><span class="tag tag--tech">Texnologiya</span></div>
+            </div>
+          </li>
+          <li class="feed__item">
+            <time>17:22</time>
+            <div>
+              <a href="view.html">Viloyatlarda 20 ta yangi oilaviy poliklinika foydalanishga topshirildi</a>
+              <div><span class="tag tag--society">Jamiyat</span></div>
+            </div>
+          </li>
+          <li class="feed__item">
+            <time>16:58</time>
+            <div>
+              <a href="view.html">Iqlim sammiti: davlatlar yangi kelishuv loyihasini muhokama qilmoqda</a>
+              <div><span class="tag tag--world">Dunyo</span></div>
+            </div>
+          </li>
+          <li class="feed__item">
+            <time>16:30</time>
+            <div>
+              <a href="view.html">«Bahor ohanglari» festivali Buxoroda o'z eshiklarini ochdi</a>
+              <div><span class="tag tag--culture">Madaniyat</span></div>
+            </div>
+          </li>
         </ul>
-        <a href="{% if categories.0.slug %}{% url 'category' slug=categories.0.slug %}{% else %}#{% endif %}" class="feed-box__more">Barcha yangiliklar</a>
+        <a href="category.html" class="feed-box__more">Barcha yangiliklar</a>
       </aside>
       <!-- Reklama: NeoCoder -->
       <a href="https://neocoder.netlify.app" class="ad" target="_blank" rel="noopener sponsored">
