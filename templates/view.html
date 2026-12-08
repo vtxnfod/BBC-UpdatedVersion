@@ -28,13 +28,13 @@
             <div class="byline">
               <img src="{% static 'img/avatars/avatar-4.svg' %}" alt="">
               <div>
-                <b>{{ one_new.author|default:"1news.uz tahririyati" }}</b>
+                <b>1news.uz tahririyati</b>
                 <span>{{ one_new.created_at|date:"d.m.Y, H:i" }}</span>
               </div>
             </div>
             <div class="meta">
               <span class="meta__views">{{ one_new.views }}</span>
-              <span class="meta__comments">{{ one_new.comments }}</span>
+              <span class="meta__comments">{{ total_comments }}</span>
             </div>
             <div class="share">
               <a href="#" aria-label="Telegram"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 9-8.1c.4-.3-.1-.5-.6-.2L6.5 13.2 1.7 11.7c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg></a>
@@ -65,9 +65,9 @@
                 </span>
               </div>
               <div class="slider__track">
-                {% for img in one_new.images.all %}
+                {% for i in one_new.images.all %}
                   <figure>
-                    <img src="{{ img.image.url }}" alt="Surat" loading="lazy">
+                    <img src="{{ i.img.url }}" alt="Surat" loading="lazy">
                     <figcaption>{{ forloop.counter }} / {{ one_new.images.count }}</figcaption>
                   </figure>
                 {% endfor %}
@@ -78,18 +78,52 @@
 
         <footer class="article__foot">
           <div class="tags">
-            <a href="#" class="chip">#{{ one_new.category.cat_name }}</a>
+            {% for tag in one_new.get_tags %}
+              <a href="{% url 'search' %}?q={{ tag }}" class="chip">#{{ tag }}</a>
+            {% endfor %}
           </div>
         </footer>
       </article>
 
       <section class="comments" id="comments">
-        <h2 class="comments__title">Izohlar <span>{{ one_new.comments }}</span></h2>
-        <form action="#" method="post" class="comment-form">
+        <h2 class="comments__title">Izohlar <span>{{ total_comments }}</span></h2>
+
+        {% for c in comments %}
+          <div class="comment">
+            <img src="{% static 'img/avatars/avatar-2.svg' %}" alt="">
+            <div>
+              <div class="comment__head">
+                <b>{{ c.user }}</b>
+                <time>{{ c.created_at|date:"d.m.Y H:i" }}</time>
+              </div>
+              <p>{{ c.text }}</p>
+            </div>
+
+            {% if c.subcomment.all %}
+              <div class="comment__replies">
+                {% for rep in c.subcomment.all %}
+                  <div class="comment">
+                    <img src="{% static 'img/avatars/avatar-5.svg' %}" alt="">
+                    <div>
+                      <div class="comment__head">
+                        <b>{{ rep.user }}</b>
+                        <time>{{ rep.created_at|date:"d.m.Y H:i" }}</time>
+                      </div>
+                      <p>{{ rep.text }}</p>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% empty %}
+          <p>Hali izohlar yo'q. Birinchi bo'lib fikr qoldiring.</p>
+        {% endfor %}
+
+        <form action="{% url 'view' pk=one_new.pk %}#comments" method="post" class="comment-form">
           {% csrf_token %}
           <div class="comment-form__row">
-            <input type="text" name="name" class="input" placeholder="Ismingiz" required>
-            <input type="email" name="email" class="input" placeholder="Email (e'lon qilinmaydi)" required>
+            <input type="text" name="user" class="input" placeholder="Ismingiz" required>
           </div>
           <textarea name="text" class="input" placeholder="Fikringizni yozing..." required></textarea>
           <div class="comment-form__foot">
@@ -143,7 +177,7 @@
             </li>
           {% endfor %}
         </ul>
-        <a href="{% if category.0.slug %}{% url 'category' slug=category.0.slug %}{% else %}#{% endif %}" class="feed-box__more">Barcha yangiliklar</a>
+        <a href="{% if categories.0.slug %}{% url 'category' slug=categories.0.slug %}{% else %}#{% endif %}" class="feed-box__more">Barcha yangiliklar</a>
       </aside>
       <section class="widget">
         <h3 class="widget__title">Ommabop</h3>
