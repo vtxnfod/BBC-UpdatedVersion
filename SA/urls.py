@@ -15,6 +15,8 @@ urlpatterns = [
         path("otp/", auth_views.otp, name='otp'),
         path("logout/", auth_views.sign_out, name='logout'),
         path("register/", auth_views.register, name='register'),
+        
+        # path('api/', views.first_api)
 ]
 
 

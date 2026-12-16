@@ -4,6 +4,7 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from .forms import ContactForm
 from .utils import contact_message, markaziy_bank
+from django.http import JsonResponse
 
 
 
@@ -26,7 +27,6 @@ def index(request):
     }
     return render(request, 'index.html', ctx)
     
-
 def category(request, slug):
     one_cat = get_object_or_404(Category, slug=slug)
     cat_news = New.objects.filter(category=one_cat).order_by('-id')
@@ -44,7 +44,6 @@ def category(request, slug):
        'valuta_kurslari':valuta_kurslari,
     }
     return render(request, 'category.html', ctx)
-
 
 def contact(request):
 
@@ -106,4 +105,14 @@ def view(request, pk):
         'valuta_kurslari':valuta_kurslari,
     }
     return render(request, 'view.html', ctx)
+
+
+# def first_api(request):
+#     result = []
+#     for i in New.objects.all().order_by('-id'):
+#         result.append(i.response())
+#     ctx={'result':result}
+#         # 'result':New.objects.all() #queryset
+    
+#     return JsonResponse(ctx)
 # Create your views here.

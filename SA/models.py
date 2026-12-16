@@ -1,7 +1,8 @@
 from django.db import models
 from django.utils import timezone
 from django.utils.text import slugify
-from SA.auth.models import User, Otp
+from django.conf import settings
+from SA.auth.models import User
 
 
 
@@ -51,6 +52,22 @@ class New(models.Model):
         blank=True,
     )
 
+    def response(self, via_ctg=True):
+        return {
+            'id':self.id,
+            'title':self.title,
+            'short_description':self.short_description,
+            'description':self.description,
+            'image': "" if not self.image else self.image.path,
+            'category':{
+                'id':self.category.id,
+                'name':self.category.cat_name,
+                'slug':self.category.slug,
+            },
+            'views':self.views,
+            'created_at':self.created_at.strftime("%H:%M | %d.%m.%Y")
+            
+        }
     class Meta:
         verbose_name = 'New'
         verbose_name_plural = 'News'
