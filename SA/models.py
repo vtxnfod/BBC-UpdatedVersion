@@ -20,6 +20,19 @@ class Category(models.Model):
     slug = models.CharField(max_length=40, editable=False, null=True, blank=True, verbose_name='Slug')
     is_showed = models.BooleanField(default=True, verbose_name='Saytda korinadi')
 
+    def response(self, with_news=False):
+        return {
+            'id':self.id,
+            'title':self.title,
+            'slug': self.slug,
+            'short_desc':self.short_desription,
+            'name': self.name,
+            'view':self.view,
+            'tags':self.hashtags,
+            'is_showed': '❌ Ko\'rinmaydi' if self.is_showed == False else '✅Ko\'rinadi'
+        }
+        if with_news:
+            result['news'] = new.response() for new in self.news.all()
     class Meta:
         verbose_name = "Category"
         verbose_name_plural = "1. Categories"
