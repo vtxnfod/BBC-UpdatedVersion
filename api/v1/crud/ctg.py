@@ -15,6 +15,14 @@ class CategoryView(GenericAPIView):
             return Category.objects.get(id=pk)
         except:
             raise NotFound('Category ID not found')
+    
+    def perform_serializer(self, data, obj=None, partial=None):
+        serializer = self.serializer_class(data=data, instance=obj, partial=partial)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return serializer
+            
+            
             
     def get(self, request, pk=None):
         if not pk:
@@ -25,16 +33,39 @@ class CategoryView(GenericAPIView):
         return Response(result, status=HTTP_200_OK)
 
     def post(self, request):
-        ...
-        return Response({'result':'Hozircha yahshi'}, status=HTTP_201_CREATED)
+        data = request.data
+        serializer = self.perform_serializer(data)
+        
+        ctx={
+            'result':'Hozircha yahshi',
+            'data':serializer.data
+        }
+        
+        return Response(ctx, status=HTTP_201_CREATED)
     
-    def put(self, request, pk):
-        ...
-        return Response({'result':'Hozircha yahshi'}, status=HTTP_200_OK)
+    def put(self, request, pk):   #FULL EDIT
+        data = request.data
+        obj= self.get_object(pk)
+        serializer = self.perform_serializer(data, obj=obj)
+        
+        ctx={
+            'result':'Hozircha yahshi',
+            'data':serializer.data
+        }
+        
+        return Response(ctx, status=HTTP_200_OK)
     
-    def patch(self, request, pk):
-        ...
-        return Response({'result':'Hozircha yahshi'}, status=HTTP_200_OK)
+    def patch(self, request, pk):   #PARTIAL EDIT
+        data = request.data
+        obj = self.get_object(pk)
+        
+        serializer = self.perform_serializer(data, obj=obj, partial=True)
+        ctx={
+            'result':'Hozircha yahshi',
+            'data':serializer.data
+        }
+        
+        return Response(ctx, status=HTTP_200_OK)
     
     def delete(self, request, pk):
         try:
