@@ -1,10 +1,11 @@
-from rest_framework.generics import GenericAPIView
+from rest_framework.generics import GenericAPIView, ListAPIView,CreateAPIView, DestroyAPIView, RetrieveUpdateDestroyAPIView
 from rest_framework.response import Response
 from rest_framework.permissions import AllowAny
 from api.v1.serializers import CategorySerializer
 from rest_framework.status import HTTP_200_OK, HTTP_404_NOT_FOUND, HTTP_201_CREATED
 from rest_framework.exceptions import NotFound
 from SA.models import Category
+from rest_framework.viewsets import ModelViewSet
 
 class CategoryView(GenericAPIView):
     permission_classes=[AllowAny]
@@ -80,5 +81,23 @@ class CategoryView(GenericAPIView):
         return Response({'result':'Category {name} deleted successifully'}, status=HTTP_404_NOT_FOUND)
 
 
+class CategoryView(ListAPIView, CreateAPIView, DestroyAPIView):
+    permission_classes = [AllowAny]
+    serializer_class = CategorySerializer
+    queryset=Category.objects.all()
+    
 
 
+class CategoryView(ModelViewSet):
+    permission_classes = [AllowAny]
+    serializer_class = CategorySerializer
+    queryset=Category.objects.all()
+    
+    def get(self, request, pk=None):
+        if pk:
+            return self.retrieve()
+        else:
+            return self.list(request)
+        
+    def get(self, request, pk=None):
+        return self.list(request) if not pk else self.retrieve(request)

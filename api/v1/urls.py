@@ -12,5 +12,7 @@ urlpatterns = [
     path('test/<int:pk>/', TestView.as_view()),
     
     path('ctg/', CategoryView.as_view()),
-    path('ctg/<int:pk>/', CategoryView.as_view())
+    path('ctg/<int:pk>/', CategoryView.as_view()),
+    path('ctg_view/', CategoryView.as_view()),
+    path('ctg_view/<int:pk>/', CategoryView.as_view()),
 ]
