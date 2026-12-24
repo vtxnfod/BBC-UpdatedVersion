@@ -98,6 +98,3 @@ class CategoryView(ModelViewSet):
             return self.retrieve()
         else:
             return self.list(request)
-        
-    def get(self, request, pk=None):
-        return self.list(request) if not pk else self.retrieve(request)
