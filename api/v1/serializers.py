@@ -9,7 +9,7 @@ class CategorySerializer(serializers.ModelSerializer):
         fields = ["id", 'name', 'slug', 'is_showed']
 
 
-class NewSerilizer(serializers.ModelSerializer):
+class NewSerializer(serializers.ModelSerializer):
     class Meta:
         model= New
         fields = ['title', 'description', 'short_description', 'hashtag', 'catogory']

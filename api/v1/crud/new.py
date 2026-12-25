@@ -1,3 +1,4 @@
+# api/v1/crud/new.py
 from rest_framework import status
 from rest_framework.exceptions import NotFound
 from rest_framework.generics import CreateAPIView, GenericAPIView, ListAPIView
@@ -9,7 +10,8 @@ from SA.models import New
 from api.v1.serializers import NewSerializer
 
 
-class NewView(GenericAPIView):
+# 1. GenericAPIView (с твоим get_object, perform_serializer и {'result': 'Chetko'})
+class NewGenericView(GenericAPIView):
     permission_classes = [AllowAny]
     serializer_class = NewSerializer
 
@@ -55,13 +57,15 @@ class NewView(GenericAPIView):
         return Response({"result": "Chetko", "message": "New deleted"}, status=status.HTTP_200_OK)
 
 
-class NewView(ListAPIView, CreateAPIView):
+# 2. ListAPIView + CreateAPIView
+class NewListCreateView(ListAPIView, CreateAPIView):
     permission_classes = [AllowAny]
     serializer_class = NewSerializer
     queryset = New.objects.all()
 
 
-class NewView(ModelViewSet):
+# 3. ModelViewSet (с твоим методом get)
+class NewViewSet(ModelViewSet):
     permission_classes = [AllowAny]
     serializer_class = NewSerializer
     queryset = New.objects.all()

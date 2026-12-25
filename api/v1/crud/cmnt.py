@@ -7,7 +7,8 @@ from rest_framework.viewsets import ModelViewSet
 from SA.models import Comment
 from api.v1.serializers import CommentSerializer
 
-class CommentView(GenericAPIView):
+
+class CommentGenericView(GenericAPIView):
     permission_classes = [AllowAny]
     serializer_class = CommentSerializer
 
@@ -53,21 +54,13 @@ class CommentView(GenericAPIView):
         return Response({"result": "Chetko", "message": "Commentary deleted"}, status=status.HTTP_200_OK)
 
 
-class CommentView(ListAPIView, CreateAPIView):
+class CommentViewSet(ModelViewSet):
     permission_classes = [AllowAny]
     serializer_class = CommentSerializer
     queryset = Comment.objects.all()
 
-
-class CommentView(ModelViewSet):
-    permission_classes = [AllowAny]
-    serializer_class = CommentSerializer
-    queryset = Comment.objects.all()
-    
     def get(self, request, pk=None):
-            if pk:
-                return self.retrieve()
-            else:
-                return self.list(request)
-          
-    
+        if pk:
+            return self.retrieve(request, pk=pk)
+        else:
+            return self.list(request)
