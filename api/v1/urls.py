@@ -4,10 +4,11 @@ from api.v1.crud.ctg import CategoryGenericView, CategoryViewSet
 from api.v1.crud.cmnt import CommentGenericView, CommentViewSet
 from api.v1.crud.new import NewGenericView, NewViewSet
 from api.v1.crud.contact import ContactGenericView, ContactViewSet
-from api.v1.crud.auth import LoginView
+from api.v1.crud.auth import LoginView, LogoutView
 
 urlpatterns = [
     path('login/', LoginView.as_view()),
+    path('logout/', LogoutView.as_view()),
 
     path('test/', TestView.as_view()),
     path('test/<int:pk>/', TestView.as_view()),

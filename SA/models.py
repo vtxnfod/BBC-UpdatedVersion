@@ -1,14 +1,12 @@
 from django.db import models
 from django.utils import timezone
 from django.utils.text import slugify
-from django.conf import settings
-from SA.auth.models import User
-
+from SA.auth.models import User, Otp
 
 
 def THEME_CONTACT_CHOICES():
     return [
-        ('send_new','Yangilik yuborish'),
+        ('send_new', 'Yangilik yuborish'),
         ('ad', 'Reklama joylashtirish'),
         ('partner', 'Hamkorlik taklifi'),
         ('other', 'Boshqa'),
@@ -20,25 +18,23 @@ class Category(models.Model):
     slug = models.CharField(max_length=40, editable=True, null=False, blank=False, verbose_name='Slug')
     is_showed = models.BooleanField(default=True, verbose_name='Saytda korinadi', null=False, blank=False)
 
-    def response(self, with_news=False):
-        return {
-            'id':self.id,
-            'title':self.title,
-            'slug': self.slug,
-            'short_desc':self.short_desription,
-            'name': self.name,
-            'view':self.view,
-            'tags':self.hashtags,
-            'is_showed': '❌ Ko\'rinmaydi' if self.is_showed == False else '✅Ko\'rinadi'
-        }
-        if with_news:
-            result['news'] = [new.response() for new in self.news.all()]
     class Meta:
         verbose_name = "Category"
         verbose_name_plural = "1. Categories"
 
     def __str__(self):
         return self.cat_name
+
+    def response(self, with_news=False):
+        data = {
+            'id': self.id,
+            'cat_name': self.cat_name,
+            'slug': self.slug,
+            'is_showed': '❌ Ko\'rinmaydi' if not self.is_showed else '✅ Ko\'rinadi',
+        }
+        if with_news:
+            data['news'] = [new.response(via_ctg=False) for new in self.news_category.all()]
+        return data
 
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -65,28 +61,34 @@ class New(models.Model):
         blank=True,
     )
 
-    def response(self, via_ctg=True):
-        return {
-            'id':self.id,
-            'title':self.title,
-            'short_description':self.short_description,
-            'description':self.description,
-            'image': "" if not self.image else self.image.path,
-            'category':{
-                'id':self.category.id,
-                'name':self.category.cat_name,
-                'slug':self.category.slug,
-            },
-            'views':self.views,
-            'created_at':self.created_at.strftime("%H:%M | %d.%m.%Y")
-            
-        }
     class Meta:
         verbose_name = 'New'
         verbose_name_plural = 'News'
 
     def __str__(self):
         return self.title
+
+    def response(self, via_ctg=True):
+        data = {
+            'id': self.id,
+            'title': self.title,
+            'short_description': self.short_description,
+            'description': self.description,
+            'image': "" if not self.image else self.image.url,
+            'views': self.views,
+            'created_at': self.created_at.strftime("%H:%M | %d.%m.%Y") if self.created_at else None,
+        }
+        if via_ctg:
+            data['category'] = (
+                {
+                    'id': self.category.id,
+                    'name': self.category.cat_name,
+                    'slug': self.category.slug,
+                }
+                if self.category
+                else None
+            )
+        return data
 
     def orig_desc(self):
         return self.description.split('\n')
@@ -118,9 +120,12 @@ class New(models.Model):
         return None
 
     def save(self, *args, **kwargs):
-        if "#" not in self.hashtag:
-            parts = [f"#{word.lstrip('#')}" for word in self.hashtag.split() if word.lstrip('#')]
-            self.hashtag = ' '.join(parts) if parts else None
+        if self.hashtag:
+            if "#" not in self.hashtag:
+                parts = [f"#{word.lstrip('#')}" for word in self.hashtag.split() if word.lstrip('#')]
+                self.hashtag = ' '.join(parts) if parts else None
+        else:
+            self.hashtag = None
         super().save(*args, **kwargs)
 
 
